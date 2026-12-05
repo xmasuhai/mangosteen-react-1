@@ -3,10 +3,11 @@ import { GradientBanner } from '@/components/GradientBanner'
 import { SvgIcon } from '@/components/SvgIcon'
 import { TopNav } from '@/components/TopNav'
 import { request } from '@/lib/request/request'
+import { FormContainer } from '@/components/form/FormContainer'
 import { type FormRules, hasError } from '@/lib/validator/formValidate'
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore'
 import { cn } from 'cn'
-import { type FormEventHandler } from 'react'
+import type { SubmitEventHandler } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 interface Props {
@@ -60,7 +61,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
   const onClickSendCode = () => {}
 
   const nav = useNavigate()
-  const onSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
     revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
     // 注意过期的闭包 lastData、lastError 都是闭包，不能直接使用，需要用 useSignInStore.getState() 获取最新状态
@@ -86,7 +87,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
       </section>
 
       {/* 表单 */}
-      <form onSubmit={onSubmit} className="form-sc">
+      <FormContainer onSubmit={onSubmit}>
         {/* 邮箱 */}
         <FormItem
           formItemType="input"
@@ -123,7 +124,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
             登录
           </button>
         </section>
-      </form>
+      </FormContainer>
     </div>
   )
 }
