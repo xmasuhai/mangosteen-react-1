@@ -94,6 +94,7 @@
     "tsgolint",
     "vitarx"
   ],
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   "js/ts.experimental.useTsgo": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "references.preferredLocation": "view",
@@ -118,12 +119,7 @@
     "editor.defaultFormatter": "TypeScriptTeam.native-preview"
   },
   "tsLspRust.enable": true,
-  "tsimporter.filesToExclude": [
-    ".idea",
-    ".vscode",
-    "node_modules",
-    "dist"
-  ],
+  "tsimporter.filesToExclude": [".idea", ".vscode", "node_modules", "dist"],
   "scssAliasJump.aliases": {
     "@": "${workspaceFolder}/src"
   },
@@ -132,5 +128,27 @@
   },
   "path-intellisense.mappings": {
     "@": "${workspaceFolder}/src"
-  }
+  },
+  // linker
+  // File scanning
+  "linker.fileExtensions": ["js", "ts", "jsx", "tsx", "css", "scss"],
+  "linker.multiLanguage.css": true,
+  "linker.multiLanguage.css.aliasSupport": true,
+  // Preview options
+  "linker.preview.diffView": true,
+  "linker.preview.layout": "side-by-side", // Formatting preferences
+  "linker.formatting.quoteStyle": "single",
+  "linker.formatting.semicolons": "never",
+  "linker.history.enabled": true,
+  "linker.history.maxEntries": 50,
+  "linker.performance.maxFilesToScan": 18000,
+  "linker.performance.maxConcurrentFiles": 18,
+  "linker.exclude": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/dist/**",
+    "**/build/**"
+  ],
+  "typescript.updateImportsOnFileMove.enabled": "never",
+  "javascript.updateImportsOnFileMove.enabled": "never"
 }
