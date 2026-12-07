@@ -1,13 +1,6 @@
 import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 import { defineConfig, UserConfigExport, ConfigEnv } from 'vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import UnoCSS from 'unocss/vite'
-import jsxScoped from '@10coding/vite-plugin-jsx-scoped'
-import { consoleBanner } from 'vite-plugin-console-banner'
-import { svgsprites } from './src/plugins/svgsprites.ts'
-import { noOptimizeIconList } from './src/plugins/noOptimizeIconList.ts'
-import { mockDevServerPlugin } from 'vite-plugin-mock-dev-server'
+import { genVitePlugins } from './configs/genVitePlugins.ts'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }: ConfigEnv) => ({
@@ -15,40 +8,7 @@ export default defineConfig(({ command }: ConfigEnv) => ({
   define: {
     __IS_DEV__: command === 'serve',
   },
-  plugins: [
-    svgsprites({
-      noOptimizeList: noOptimizeIconList,
-    }),
-    UnoCSS(),
-    jsxScoped({ scopedIdAttributeName: 'scopedid' }),
-    react(),
-    babel({
-      presets: [reactCompilerPreset({ target: '18' })],
-    }),
-
-    mockDevServerPlugin({
-      dir: './src/mock',
-      enabled: command === 'serve',
-      reload: true,
-      awaitInitialLoad: command === 'serve',
-      exclude: ['**/*.d.{js,ts,cjs,mjs,json,json5}'],
-    }),
-
-    consoleBanner({
-      enable: command === 'build',
-      text: 'xmasuhai.xyz',
-      font: 'big', // 大小写不敏感，也可用 "Big"、"ANSI Shadow"
-      color: '#476EE3',
-      badges: [
-        {
-          label: '山竹记账-react版',
-          url: 'http://xmasuhai.github.io/mangosteen-react-1-publish/index.html',
-        },
-        { label: '徐帅的博客', url: 'https://xmasuhai.xyz' },
-        { label: '徐帅${year}简历', url: 'https://xmasuhai.xyz/my-latest-resume/' },
-      ],
-    }),
-  ],
+  plugins: [...genVitePlugins({ command, mode: process.env.NODE_ENV ?? 'development' })],
   server: {
     host: true,
     proxy: {

@@ -9,7 +9,8 @@
     "playwright.config.*",
     "eslint.config.*",
     "src/plugins/**/*",
-    "src/vite-env.d.ts"
+    "src/vite-env.d.ts",
+    "configs/**/*"
   ],
   "exclude": [],
   "compilerOptions": {
