@@ -2,7 +2,8 @@
 
 > 网页预览：http://xmasuhai.github.io/mangosteen-react-1-publish/index.html
 
-为了确保团队环境的一致性，本项目通过 **Corepack** 严格锁定了 Node.js 版本和包管理器（`pnpm`）。请在开发前按照以下步骤配置你的本地环境。
+- 为了确保团队环境的一致性，本项目通过 `.nvmrc` 和 `.node-version` 指定 Node.js 开发版本
+- 通过 **Corepack** 使用 `package.json` 中锁定的 `pnpm` 版本。请在开发前按照以下步骤配置你的本地环境。
 
 ## 🛠️ 环境准备
 
@@ -11,27 +12,28 @@
 请确保你的本地 Node.js 版本符合项目要求：
 
 - **要求版本**：`>=26.14.0`
+- **开发版本**：`26.14.0`（与 `.nvmrc` 和 `.node-version` 一致）
 - **检查命令**：`node -v`
 
 ### 2. 开启官方 Corepack
 
-本项目利用 Node.js 自带的 Corepack 来管理包管理器版本，无需你全局手动安装 pnpm。请在终端执行以下命令开启它：
+本项目利用 Corepack 管理 pnpm 版本，无需全局手动安装 pnpm。请在终端执行以下命令安装并启用 Corepack：
 
 ```bash
 npm install -g corepack@latest &&
 corepack enable &&
-corepack prepare pnpm@12.26.0 --activate
+corepack prepare pnpm@12.27.0 --activate
 # 在项目路径下执行
-corepack use pnpm@12.26.0
+corepack use pnpm@12.27.0
 ```
 
 ### 3. 包管理器 `pnpm` 后续升级
 
-- 提示有新版本的 `pnpm@12.26.0`
+- 以升级到 `pnpm@12.27.0` 为例
 - 在项目内运行以下命令
 
 ```bash
-corepack use pnpm@12.26.0
+corepack use pnpm@12.27.0
 ```
 
 ## 📦 技术栈
@@ -69,10 +71,10 @@ corepack use pnpm@12.26.0
 | [@10coding/vite-plugin-jsx-scoped](https://github.com/10coding/vite-plugin-jsx-scoped)             | 0.6.0   | Vite JSX 作用域插件          |
 | [vite-plugin-console-banner](https://github.com/xmasuhai/vite-plugin-console-banner)               | 0.1.5   | 构建控制台横幅插件           |
 | [vite-plugin-mock-dev-server](https://github.com/xmasuhai/vite-plugin-mock-dev-server)             | 2.7.2   | Mock 开发服务器插件          |
-| [unocss](https://unocss.dev/)                                                                      | 66.13.1 | 原子化 CSS 引擎              |
-| [@unocss/vite](https://unocss.dev/)                                                                | 66.13.1 | UnoCSS Vite 插件             |
-| [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.13.1 | Wind4 预设                   |
-| [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.13.1 | Attributify 预设             |
+| [unocss](https://unocss.dev/)                                                                      | 66.14.0 | 原子化 CSS 引擎              |
+| [@unocss/vite](https://unocss.dev/)                                                                | 66.14.0 | UnoCSS Vite 插件             |
+| [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.14.0 | Wind4 预设                   |
+| [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.14.0 | Attributify 预设             |
 | [@babel/core](https://babeljs.io/)                                                                 | 8.1.5   | Babel 核心                   |
 | [@rolldown/plugin-babel](https://github.com/rolldown/rolldown)                                     | 0.3.2   | Rolldown Babel 插件          |
 | [babel-plugin-react-compiler](https://react.dev/)                                                  | 1.0.0   | React Compiler Babel 插件    |
@@ -99,7 +101,7 @@ corepack use pnpm@12.26.0
 
 ### 包管理器与运行时要求
 
-- **包管理器**：`pnpm >=12.26.0`（`packageManager: pnpm@12.26.0+sha512...`）
+- **包管理器**：最低要求为 `pnpm >=12.26.0`，`packageManager` 锁定为 `pnpm@12.27.0`。
 - **Node.js**：`>=26.14.0`
 
 ## 📦 依赖安装与启动
@@ -168,8 +170,9 @@ A: 请确保你已经成功执行了 `corepack enable`。如果依然报错，�
 **Q: 运行 `npm install` 报错 `请使用 pnpm 进行安装！`？**
 A: 本项目已锁定包管理器，请严格使用 `pnpm install` 提交和管理依赖。
 
-**Q: `node -v` 显示版本低于 `26` 怎么办？**
-A: 请升级你的 Node.js 到 `>=26` 版本后再进行开发，否则可能会遇到依赖安装或构建失败的问题。
+**Q: `node -v` 显示版本低于 `26.14.0` 怎么办？**
+A: 请先切换到项目指定的开发版本 `26.14.0`，再安装依赖或构建项目。
 
 ---
+
 ---
