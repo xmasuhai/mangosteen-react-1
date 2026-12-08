@@ -115,6 +115,10 @@ const useTouchEnd = ({
   // 先释放拖动状态，让后续受控值同步能识别本次吸附目标。
   gestureRef.current = null
   const resultIndex = getNearestDateTimeIndex(springs.y.get(), dateTimeList.length, dateItemHeight)
+  const selectedDateTime = dateTimeList[resultIndex]
+  if (selectedDateTime === undefined) {
+    return
+  }
   const settlingTarget = {
     index: resultIndex,
     itemHeight: dateItemHeight,
@@ -132,7 +136,7 @@ const useTouchEnd = ({
     },
   })
   // 启动动画后立即通知父组件更新选中值，不等待动画完成。
-  onChange(dateTimeList[resultIndex])
+  onChange(selectedDateTime)
 }
 
 // 清空当前受控选中项

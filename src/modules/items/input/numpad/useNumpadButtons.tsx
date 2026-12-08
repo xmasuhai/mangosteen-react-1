@@ -34,7 +34,11 @@ export const useNumpadButtons = () => {
     backspaceText: _backspaceText,
   } = useNumpadAmountStore()
   const {
-    triggerMap: { _appendText: appendText, _clearText: clearText, _backspaceText: backspaceText },
+    triggerMap: {
+      _appendText: appendText = _appendText,
+      _clearText: clearText = _clearText,
+      _backspaceText: backspaceText = _backspaceText,
+    },
   } = useVibrate(15, {
     rawTriggerMap: {
       _appendText,

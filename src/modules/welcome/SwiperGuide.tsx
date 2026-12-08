@@ -40,10 +40,11 @@ export const SwiperGuide: React.FC = () => {
 
   const nav = useNavigate()
   useEffect(() => {
-    if (isAnimatingRef.current) { return }
+    const forwardLink = forwardLinkMap[pathname]
+    if (isAnimatingRef.current || !forwardLink) { return }
     if (direction === 'left') {
       isAnimatingRef.current = true
-      nav(forwardLinkMap[pathname], { replace: true })
+      nav(forwardLink, { replace: true })
     }
   }, [direction, nav, pathname])
 

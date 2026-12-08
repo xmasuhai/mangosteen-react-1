@@ -18,7 +18,7 @@ export const OverlayMask: React.FC<Props> = ({ className, visible, onClickMask, 
     onRest({ value, }) {
       if (value.opacity < 0.1) { setMaskVisible(false) }
     },
-    visibility: maskVisible ? 'visible' : 'hidden',
+    visibility: maskVisible ? ('visible' as const) : ('hidden' as const),
   })
   return (
     <animated.div

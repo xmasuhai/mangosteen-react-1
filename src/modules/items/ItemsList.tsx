@@ -64,8 +64,9 @@ export const ItemsList: React.FC<Props> = ({
     )
   } else {
     const lastPageData = resourcesData?.[size - 1]
-    const { page, per_page, count } = lastPageData?.data?.pager ?? {}
-    const hasMore = (page - 1) * per_page + lastPageData?.data?.resources.length < count
+    const { page = 1, per_page = 0, count = 0 } = lastPageData?.data?.pager ?? {}
+    const resourceCount = lastPageData?.data?.resources?.length ?? 0
+    const hasMore = (page - 1) * per_page + resourceCount < count
 
     return (
       <ol

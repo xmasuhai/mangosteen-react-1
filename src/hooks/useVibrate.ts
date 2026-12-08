@@ -70,7 +70,7 @@ export const useVibrate = (
     ? Object.keys(rawTriggerMap).reduce((acc, key) => {
         acc[key] = (...args) => {
           trigger()
-          rawTriggerMap[key](...args)
+          rawTriggerMap[key]?.(...args)
         }
         return acc
       }, {} as RawTriggerMap)

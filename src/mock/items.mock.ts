@@ -67,7 +67,7 @@ export default defineMock([
       return createItemsMockResponse({
         count: 24,
         perPage: 10,
-        page: parseInt(query.page) ?? 1,
+        page: Number.parseInt(query.page ?? '1', 10) || 1,
       })
     },
   },

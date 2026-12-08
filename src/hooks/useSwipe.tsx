@@ -30,14 +30,18 @@ export const useSwipe = (
 
   const onTouchStart = (e: TouchEvent) => {
     config?.onTouchStart?.(e)
-    coordinateXRef.current = e.touches[0].clientX
-    coordinateYRef.current = e.touches[0].clientY
+    const touch = e.touches[0]
+    if (!touch) { return }
+    coordinateXRef.current = touch.clientX
+    coordinateYRef.current = touch.clientY
   }
 
   const onTouchMove = (e: TouchEvent) => {
     config?.onTouchMove?.(e)
-    const tempX = e.touches[0].clientX
-    const tempY = e.touches[0].clientY
+    const touch = e.touches[0]
+    if (!touch) { return }
+    const tempX = touch.clientX
+    const tempY = touch.clientY
     const distanceX = tempX - coordinateXRef.current
     const distanceY = tempY - coordinateYRef.current
     setDirection(getSwipeDirection(distanceX, distanceY))

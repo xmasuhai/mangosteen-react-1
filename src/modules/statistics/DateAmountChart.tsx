@@ -33,7 +33,11 @@ export const DateAmountChart: React.FC<Props> = ({ className, chartData }) => {
           if (!Array.isArray(params) || params.length === 0) {
             return ''
           }
-          const { seriesName, marker, name, data } = params[0]
+          const firstParam = params[0]
+          if (!firstParam) {
+            return ''
+          }
+          const { seriesName, marker, name, data } = firstParam
           const partsDate = name.split('-')
           const label = `${partsDate[0]}年${partsDate[1]}月${partsDate[2]}日`
           const dataValue = data === null ? '无数据' : `¥ ${data}元`
