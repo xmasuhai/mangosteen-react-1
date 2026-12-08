@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { JSONValue } from '@/global'
-import {
-  formValidate,
-  type FormRule,
-  type FormValidatingData,
-} from '@/lib/validator/formValidate.ts'
+import { formValidate } from '@/lib/validator/formValidate.ts'
+import type { FormRule, FormValidatingData } from '@/lib/validator/formValidateTypes.ts'
 
 interface TestForm extends FormValidatingData {
   value: JSONValue

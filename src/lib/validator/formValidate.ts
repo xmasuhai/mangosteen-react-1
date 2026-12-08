@@ -1,111 +1,21 @@
 import type { JSONValue } from '@/global'
-
-interface FormValidatingData {
-  [key: string]: JSONValue
-}
-
-/**
- * 表单规则对象类型
- * 后续可自定义添加更多类型
- * 通过 ExactValidatorRuleType<T, 'required' | ...> 收窄为更精确类型
- **/
-type FormRule<T extends FormValidatingData> = {
-  key: keyof T
-  message: string
-} & (
-  | { type: 'required'; required: boolean }
-  | { type: 'chinese' }
-  | { type: 'pattern'; regexp: RegExp }
-  | { type: 'notEqual'; value: JSONValue }
-  | { type: 'equalField'; field: keyof T }
-  | { type: 'length'; min?: number; max?: number }
-)
-type FormRules<T extends FormValidatingData> = FormRule<T>[]
-type FormErrorsType<T extends FormValidatingData> = { [k in keyof T]?: string[] }
-
-export type { FormValidatingData, FormRule, FormRules, FormErrorsType }
-
-const skipEmpty = (value: JSONValue, validate: () => string[]): string[] =>
-  isEmpty(value) ? [] : validate()
+import type {
+  ExactValidatorRuleType,
+  FormErrorsType,
+  FormRule,
+  FormRules,
+  FormValidatingData,
+} from '@/lib/validator/formValidateTypes.ts'
+import { formValidatorMap } from '@/lib/validator/formValidatorMap.ts'
 
 /**
- * 通过 T, K 准确地收窄 FormRule 类型为某个具体的 'required' | 'pattern' | ... 表单规则
- * @example: ExactValidatorRuleType<T, 'required'> 收窄为 'required' 对应的 FormRule 类型
- **/
-type ExactValidatorRuleType<T extends FormValidatingData, K extends FormRule<T>['type']> = Extract<
-  FormRule<T>,
-  { type: K }
->
-
-/** 必要 */
-const validateRequired = <T extends FormValidatingData>(
-  rule: ExactValidatorRuleType<T, 'required'>,
-  value: JSONValue
-): string[] => (isEmpty(value) ? [rule.message] : [])
-
-/** 符合正则 */
-const validatePattern = <T extends FormValidatingData>(
-  rule: ExactValidatorRuleType<T, 'pattern'>,
-  value: JSONValue
-): string[] => skipEmpty(value, () => (rule.regexp.test(value as string) ? [] : [rule.message]))
-
-const validateNotEqual = <T extends FormValidatingData>(
-  rule: Extract<FormRule<T>, { type: 'notEqual' }>,
-  value: JSONValue
-): string[] => skipEmpty(value, () => (value !== rule.value ? [rule.message] : []))
-
-/** 验证数字位数、字符长度 */
-const validateLength = <T extends FormValidatingData>(
-  rule: Extract<FormRule<T>, { type: 'length' }>,
-  value: JSONValue
-): string[] =>
-  skipEmpty(value, () => {
-    const messages: string[] = []
-    const length = (value as string | number).toString().length
-    if (rule.min !== undefined && length < rule.min) {
-      messages.push(rule.message)
-    }
-    if (rule.max !== undefined && length > rule.max) {
-      messages.push(rule.message)
-    }
-    return messages
-  })
-
-const validateChinese = <T extends FormValidatingData>(
-  rule: Extract<FormRule<T>, { type: 'chinese' }>,
-  value: JSONValue
-): string[] =>
-  skipEmpty(value, () =>
-    /^[\u4e00-\u9fa5]+$/.test((value as string)!.toString()) ? [] : [rule.message]
-  )
-
-const validateEqualField = <T extends FormValidatingData>(
-  rule: Extract<FormRule<T>, { type: 'equalField' }>,
-  value: JSONValue,
-  formData: Partial<T>
-): string[] => skipEmpty(value, () => (value !== formData[rule.field] ? [rule.message] : []))
-
-/**
- * 验证器-方法映射
- * { ['required' | 'pattern' | ...]: () => string[]
- **/
-type ValidatorMap<T extends FormValidatingData> = {
-  [K in FormRule<T>['type']]: (
-    rule: ExactValidatorRuleType<T, K>,
-    value: JSONValue,
-    formData: Partial<T>
-  ) => string[]
-}
-
-const validators = {
-  required: validateRequired<FormValidatingData>,
-  pattern: validatePattern<FormValidatingData>,
-  notEqual: validateNotEqual<FormValidatingData>,
-  length: validateLength<FormValidatingData>,
-  chinese: validateChinese<FormValidatingData>,
-  equalField: validateEqualField<FormValidatingData>,
-} satisfies ValidatorMap<FormValidatingData>
-
+ * @Description: 根据验证规则生成错误提示数组
+ * @param rule 验证规则
+ * @param value 表单值
+ * @param formData 表单数据
+ * @return: messages: string[] 错误提示数组
+ * @Author: xmasuhai <xmasuhai@163.com>
+ * */
 const genErrorMessageArrByValidateRule = <
   T extends FormValidatingData,
   K extends FormRule<T>['type'],
@@ -114,11 +24,11 @@ const genErrorMessageArrByValidateRule = <
   value: JSONValue,
   formData: Partial<T>
 ): string[] => {
-  if (!Object.hasOwn(validators, rule.type)) {
+  if (!Object.hasOwn(formValidatorMap, rule.type)) {
     return []
   }
   // rule as never 防止报参数类型不兼容，对应关系由代码结构保证
-  return validators[rule.type](rule as never, value, formData)
+  return formValidatorMap[rule.type](rule as never, value, formData)
 }
 
 /**
@@ -127,7 +37,7 @@ const genErrorMessageArrByValidateRule = <
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 22:02:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 16:11:47
+ * @LastEditTime: 2026-12-08 17:34:12
  * @FilePath: src/lib/validator/formValidate.ts
  */
 export const formValidate = <T extends FormValidatingData>(
@@ -147,27 +57,4 @@ export const formValidate = <T extends FormValidatingData>(
     }
   })
   return errorHash
-}
-
-export function isEmpty(value: JSONValue) {
-  if (typeof value === 'object' && value !== null) {
-    return false
-  }
-  return [null, undefined, ''].includes(value?.toString())
-}
-
-export function hasError(errors: Record<string, string[]>) {
-  // return Object.values(errors)
-  // .reduce((result, value) => result + value.length, 0) > 0
-  if (!errors || Object.keys(errors).length === 0) {
-    return false
-  }
-  let result = false
-  for (const key in errors) {
-    if (errors[key] && errors[key].length > 0) {
-      result = true
-      break
-    }
-  }
-  return result
 }
