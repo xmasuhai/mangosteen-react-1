@@ -9,7 +9,7 @@ interface Props {
 
 export const FormContainer: React.FC<Props> = ({ className, children, onSubmit }) => {
   return (
-    <form onSubmit={onSubmit} class={cn('form-sc', className)}>
+    <form onSubmit={onSubmit} className={cn('form-sc', className)}>
       {children}
     </form>
   )
