@@ -1,6 +1,7 @@
 import { FormItem } from '@/components/form/item/FormItem'
 import type { PickedTag } from '@/global'
-import { hasError, type FormRules } from '@/lib/validator/formValidate'
+import { hasError } from '@/lib/validator/formValidateTools.ts'
+import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
 import { useEmojiStore } from '@/stores/useEmojiStore'
 import { useTagCreateStore } from '@/stores/useTagCreateStore'
 import { useTagEditStore } from '@/stores/useTagEditStore'
@@ -31,7 +32,7 @@ const tagRules: FormRules<PickedTag> = [
  */
 export const TagForm: React.FC<Props> = ({
   className,
-  mode = 'create',
+  mode /* = 'create' */,
   submitButtonText = '确定',
 }) => {
   const create = useTagCreateStore()

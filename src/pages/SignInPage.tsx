@@ -4,11 +4,12 @@ import { SvgIcon } from '@/components/SvgIcon'
 import { TopNav } from '@/components/TopNav'
 import { request } from '@/lib/request/request'
 import { FormContainer } from '@/components/form/FormContainer'
-import { type FormRules, hasError } from '@/lib/validator/formValidate'
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore'
 import { cn } from 'cn'
 import type { SubmitEventHandler } from 'react'
 import { useNavigate } from 'react-router-dom'
+import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
+import { hasError } from '@/lib/validator/formValidateTools.ts'
 
 interface Props {
   className?: string

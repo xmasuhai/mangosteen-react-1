@@ -1,6 +1,6 @@
 import type { PickedTag, TabKind } from '@/global'
-import type { FormErrorsType } from '@/lib/validator/formValidate'
 import { createFormStore } from './createFormStore'
+import type { FormErrorsType } from '@/lib/validator/formValidateTypes.ts'
 
 type FormSubmitData = PickedTag & { kind?: TabKind; sign_id: number }
 type FormValidateData = PickedTag

@@ -1,11 +1,11 @@
 import { create } from 'zustand'
-import {
-  formValidate,
-  type FormErrorsType,
-  type FormRules,
-  type FormValidatingData,
-} from '@/lib/validator/formValidate'
+import { formValidate } from '@/lib/validator/formValidate'
 import { withDevtoolsBridge } from 'zustand-devtools-bridge'
+import type {
+  FormErrorsType,
+  FormRules,
+  FormValidatingData,
+} from '@/lib/validator/formValidateTypes.ts'
 
 export type FormStore<TData, TForm extends FormValidatingData> = {
   data: TData
