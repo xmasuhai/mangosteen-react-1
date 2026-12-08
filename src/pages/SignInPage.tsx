@@ -61,12 +61,8 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
 
   const onClickSendCode = () => {
     /* 验证邮箱格式是否正确 */
-    const errorHash = revalidateFormItems<SignInFormData>(
-      { email: lastData.email },
-      signInRules,
-      lastError
-    )
-    if (hasError(errorHash)) {
+    revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
+    if (hasError(lastError)) {
       return
     }
     // 发送邮件获取验证码
