@@ -1,9 +1,13 @@
-import type { JSONValue } from '@/global'
 import { create } from 'zustand'
-import { formValidate, type FormErrorsType, type FormRules } from '@/lib/validator/formValidate'
+import {
+  formValidate,
+  type FormErrorsType,
+  type FormRules,
+  type FormValidatingData,
+} from '@/lib/validator/formValidate'
 import { withDevtoolsBridge } from 'zustand-devtools-bridge'
 
-export type FormStore<TData, TForm extends JSONValue> = {
+export type FormStore<TData, TForm extends FormValidatingData> = {
   data: TData
   error: FormErrorsType<TForm>
   setData: (data: Partial<TData>) => void
@@ -16,7 +20,7 @@ export type FormStore<TData, TForm extends JSONValue> = {
   ) => void
 }
 
-export function createFormStore<TData, TForm extends JSONValue>(options: {
+export function createFormStore<TData, TForm extends FormValidatingData>(options: {
   genInitData: () => TData
   genInitError: () => FormErrorsType<TForm>
   mode: 'create' | 'edit'
