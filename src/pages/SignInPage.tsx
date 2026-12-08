@@ -70,7 +70,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     if (!hasError(freshError)) {
       await request.post('/api/v1/session', freshData)
       // TODO 保存 JWT 作为登录凭证
-      nav('/home')
+      await nav('/home')
     }
   }
 
