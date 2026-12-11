@@ -13,6 +13,7 @@ import { hasError } from '@/lib/validator/formValidateTools.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
+import { useSignInOperators } from '@/modules/sign_in/useSignInOperators.ts'
 
 interface Props {
   className?: string
@@ -30,45 +31,21 @@ const signInRules: FormRules<SignInFormData> = [
   { key: 'code', type: 'length', min: 6, max: 6, message: '请输入六位证码' },
 ] as const
 const { throttledEmit } = useGlobalHintsBus()
+
+/**
+ * 登录页面
+ */
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />
 
-  const {
-    data: lastData,
-    error: lastError,
-    setData,
-    clearError,
-    revalidateFormItems,
-  } = useSignInStore()
+  const { data: lastData, error: lastError, revalidateFormItems } = useSignInStore()
+
+  const { onChangeEmail, onBlurEmail, onFocusEmail, onChangeCode, onBlurCode, onFocusCode } =
+    useSignInOperators({ signInRules })
+
   useNanoEvent('validation_code_hint', () =>
     signInListener({ type: 'success', message: '成功发送验证码' })
   )
-
-  const onChangeEmail = (value: string) => {
-    setData({
-      ...lastData,
-      email: value,
-    })
-  }
-  const onBlurEmail = () => {
-    revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
-  }
-  const onFocusEmail = () => {
-    clearError('email')
-  }
-
-  const onChangeCode = (value: string) => {
-    setData({
-      ...lastData,
-      code: value,
-    })
-  }
-  const onBlurCode = () => {
-    revalidateFormItems<SignInFormData>({ code: lastData.code }, signInRules, lastError)
-  }
-  const onFocusCode = () => {
-    clearError('code')
-  }
 
   const onClickSendCode = () => {
     /* 验证邮箱格式是否正确 */
