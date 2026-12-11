@@ -155,3 +155,4 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/typescript-estree@8.75.0'
   - '@typescript-eslint/utils@8.75.0'
   - '@typescript-eslint/visitor-keys@8.75.0'
+  - '@types/node@26.6.12'
