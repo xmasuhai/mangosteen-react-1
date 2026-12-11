@@ -15,12 +15,12 @@ const notifyOptions: SweetAlertOptions = {
   showConfirmButton: false,
 }
 
-export const numberLimitListener = (hint?: HintPayload) => {
+export const numberLimitListener = async (hint?: HintPayload) => {
   if (typeof hint === 'string') {
-    Notify.fire({ ...notifyOptions, text: hint })
+    await Notify.fire({ ...notifyOptions, text: hint })
   } else if (hint && typeof hint === 'object') {
-    Notify.fire({ ...notifyOptions, ...hint, icon: hint.type, text: hint.message })
+    await Notify.fire({ ...notifyOptions, ...hint, icon: hint.type, text: hint.message })
   } else {
-    Notify.fire({ ...notifyOptions })
+    await Notify.fire({ ...notifyOptions })
   }
 }

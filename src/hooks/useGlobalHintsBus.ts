@@ -20,10 +20,12 @@ export type HintParams = {
   position: HintPosition
 } & SweetAlertOptions
 
-export type HintPayload = undefined | string | HintParams
+export type HintPayload = undefined | string | Partial<HintParams>
 
 export interface GlobalHintsEvents {
   hint: (payload?: HintPayload) => void
+  sign_in_hint: (payload?: HintPayload) => void
+  validation_code_hint: (payload?: HintPayload) => void
   // noPayloadEventName: () => void
 }
 
