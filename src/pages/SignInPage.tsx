@@ -44,18 +44,22 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     useSignInOperators({ signInRules })
 
   useNanoEvent('validation_code_hint', () =>
-    signInListener({ type: 'success', message: '成功发送验证码' })
+    signInListener({ type: 'success', message: '成功发送验证码，请查收' })
   )
 
-  const onClickSendCode = () => {
+  const onClickSendCode = async () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
     if (hasError(lastError)) {
       return
     }
     // TODO: 发送邮件获取验证码
+    const response = await request.post('/validation_codes', {
+      email: lastData.email,
+    })
+
     console.log('onClickSendCode_______________________')
-    console.log('%c 1 --> lastData.email: ', 'color:#f0f;', lastData.email)
+    console.log('%c 3 -- response: ', 'color:#ff0;', response)
     console.log('_______________________onClickSendCode')
     throttledEmit('validation_code_hint')
   }
