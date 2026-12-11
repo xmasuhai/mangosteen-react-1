@@ -10,6 +10,9 @@ import type { SubmitEventHandler } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
 import { hasError } from '@/lib/validator/formValidateTools.ts'
+import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
+import { signInListener } from '@/modules/sign_in/signInListener.ts'
+import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 
 interface Props {
   className?: string
@@ -17,11 +20,16 @@ interface Props {
 
 const signInRules: FormRules<SignInFormData> = [
   { key: 'email', type: 'required', required: true, message: '邮箱地址不能为空' },
-  { key: 'email', type: 'pattern', regexp: /^.+@.+$/, message: '邮箱地址格式不正确' },
+  {
+    key: 'email',
+    type: 'pattern',
+    regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
+    message: '邮箱地址格式不正确',
+  },
   { key: 'code', type: 'required', required: true, message: '验证码不能为空' },
   { key: 'code', type: 'length', min: 6, max: 6, message: '请输入六位证码' },
 ] as const
-
+const { throttledEmit } = useGlobalHintsBus()
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />
 
@@ -32,6 +40,9 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     clearError,
     revalidateFormItems,
   } = useSignInStore()
+  useNanoEvent('validation_code_hint', () =>
+    signInListener({ type: 'success', message: '成功发送验证码' })
+  )
 
   const onChangeEmail = (value: string) => {
     setData({
@@ -65,7 +76,11 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     if (hasError(lastError)) {
       return
     }
-    // 发送邮件获取验证码
+    // TODO: 发送邮件获取验证码
+    console.log('onClickSendCode_______________________')
+    console.log('%c 1 --> lastData.email: ', 'color:#f0f;', lastData.email)
+    console.log('_______________________onClickSendCode')
+    throttledEmit('validation_code_hint')
   }
 
   const nav = useNavigate()
@@ -122,7 +137,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
             onChange: onChangeCode,
             onBlur: onBlurCode,
             onFocus: onFocusCode,
-            onClickSendCode: onClickSendCode,
+            onClickSendCode,
           }}
         />
 
