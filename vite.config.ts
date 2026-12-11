@@ -10,9 +10,21 @@ export default defineConfig(({ command }: ConfigEnv) => ({
   },
   plugins: [...genVitePlugins({ command, mode: process.env.NODE_ENV ?? 'development' })],
   server: {
-    host: true,
+    // host: true,
     proxy: {
-      '^/api': { target: '//192.168.0.104' },
+      '^/api/v1': {
+        // target: env.VITE_API_PROXY_TARGET,
+        // 宿主机本地测试
+        target: 'http://localhost:3001',
+        // target: 'http://127.0.0.1:3001',
+        // 容器内部本地生测试
+        // target: 'http://host.docker.internal:3001',
+        // 云服务器（已在`/etc/hosts`中映射地址 server1）
+        // target: 'http://server1:3000',
+        // target: 'http://182.92.225.245:3000',
+        // changeOrigin: true,
+        // rewrite: path => path,
+      },
     },
   },
   resolve: {
