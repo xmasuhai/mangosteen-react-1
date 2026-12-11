@@ -9,7 +9,7 @@ interface Props {
   className?: string
 }
 
-export const Numpad: React.FC<Props> = ({/* className, */}) => {
+export const Numpad: React.FC<Props> = ({ className }) => {
   const numberSizeClass = (text: string) => (/[0-9|dot]/g.test(text) ? cn('text-18px') : '')
   const { numpadButtons } = useNumpadButtons()
   useNanoEvent('hint', numberLimitListener)
@@ -17,7 +17,8 @@ export const Numpad: React.FC<Props> = ({/* className, */}) => {
     <div
       className={cn(
         'grid grid-cols-[repeat(4,1fr)] grid-rows-[repeat(4,56px)]',
-        'where:(bg-[var(--pad-border-color)]) gap-1px p-t-1px'
+        'where:(bg-[var(--pad-border-color)]) gap-1px p-t-1px',
+        className
       )}
       style={{
         gridTemplateAreas: `
