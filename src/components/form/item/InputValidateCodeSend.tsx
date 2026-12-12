@@ -2,6 +2,8 @@ import { cn } from 'cn'
 import React, { useEffect, useState } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
+import { BarButton } from '@/components/ui/BarButton.tsx'
+import { InputText } from '@/components/form/item/InputText.tsx'
 
 interface Props {
   // 仅用作区分 FormItemType 类型
@@ -27,13 +29,20 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
-  countDown = 5,
+  countDown = 10,
 }) => {
-  const inputType = 'text'
-  const labelForId = `form-item-${inputType}-sms-code`
   const { throttledEmit } = useGlobalHintsBus()
   const [isCounting, setIsCounting] = useState<boolean>(false)
   const [countdown, setCountdown] = useState<number>(countDown ?? 60)
+
+  /*
+  const inputType = 'text'
+  const labelForId = `form-item-${inputType}-sms-code`
+  const labelFor = `sms-code`
+  const errorHintBorderClass = cn(
+    errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
+  )
+  */
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
@@ -46,6 +55,7 @@ export const InputValidateCodeSend: React.FC<Props> = ({
     setIsCounting(true)
     throttledEmit('validation_code_hint')
   }
+
   useEffect(() => {
     if (!isCounting) {
       return
@@ -66,7 +76,36 @@ export const InputValidateCodeSend: React.FC<Props> = ({
       timer = undefined
     }
   }, [isCounting, countdown, countDown])
+
+  const SideButton = (
+    <BarButton
+      type="button"
+      text={isCounting ? `${countdown} 秒后可重新发送` : '发送验证码'}
+      onClick={onClickSendValidationCode}
+      disabled={isCounting}
+      className={cn('form-btn-sc grow-1')}
+    />
+  )
+
   return (
+    <InputText
+      type="input"
+      label="验证码"
+      ifUseLabelTag={true}
+      inputType="text"
+      labelFor="sms-code"
+      value={value}
+      onChange={onChange}
+      onBlur={onBlur}
+      onFocus={onFocus}
+      placeholder="六位数字"
+      sideChildren={SideButton}
+      errorHint={errorHint}
+      inputClassName={cn('w-[9em]')}
+      className={className}
+    />
+
+    /*
     <section className={cn('form-item-sc', className)}>
       <label htmlFor={labelForId} className="form-label-sc">
         验证码：
@@ -80,23 +119,18 @@ export const InputValidateCodeSend: React.FC<Props> = ({
           onBlur={onBlur}
           onFocus={onFocus}
           placeholder="六位数字"
-          className={cn(
-            'form-input-text-sc w-[9em]',
-            errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
-          )}
+          className={cn('form-input-text-sc w-[9em]', errorHintBorderClass)}
         />
-        <button
+        <BarButton
           type="button"
+          text={isCounting ? `${countdown} 秒后可重新发送` : '发送验证码'}
           onClick={onClickSendValidationCode}
           disabled={isCounting}
-          className={cn(
-            'form-btn-sc grow-1',
-            isCounting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-          )}>
-          {isCounting ? `倒计时 ${countdown} 秒后可重新发送` : '发送验证码'}
-        </button>
+          className={cn('form-btn-sc grow-1')}
+        />
       </div>
       {<span className="form-item-error-sc buzz w-fit">{errorHint ?? <>&nbsp;</>}</span>}
     </section>
+    */
   )
 }

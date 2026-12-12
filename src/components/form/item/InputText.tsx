@@ -1,10 +1,12 @@
 import type { InputType } from '@/components/form/item/FormItemType'
 import { cn } from 'cn'
+import React from 'react'
 
 interface Props {
   // 仅用作区分 FormItemType 类型
   type?: 'input'
   className?: string
+  inputClassName?: string
   ifUseLabelTag?: boolean
   // for 属性，用于内部 input 标签 id 属性联动
   labelFor?: string
@@ -18,10 +20,12 @@ interface Props {
   onChange?: (value: string) => void
   onBlur?: () => void
   onFocus?: () => void
+  sideChildren?: React.ReactNode
 }
 
 export const InputText: React.FC<Props> = ({
   className,
+  inputClassName,
   label,
   labelFor,
   hasLabelColon = true,
@@ -34,6 +38,7 @@ export const InputText: React.FC<Props> = ({
   onChange,
   onBlur,
   onFocus,
+  sideChildren,
 }) => {
   const labelForId = labelFor && `form-item-${inputType}-${labelFor}`
   const labelChildren = (
@@ -64,12 +69,16 @@ export const InputText: React.FC<Props> = ({
           placeholder={placeholder}
           className={cn(
             'form-input-text-sc',
-            errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
+            errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]',
+            inputClassName
           )}
         />
+        {sideChildren}
       </div>
       {(errorHint || hasErrorPlaceholder) && (
-        <span className="form-item-error-sc w-fit buzz">{errorHint ?? <>&nbsp;</>}</span>
+        <span className={cn(errorHint ? 'form-item-error-sc buzz w-fit' : '')}>
+          {errorHint ?? <>&nbsp;</>}
+        </span>
       )}
     </section>
   )
