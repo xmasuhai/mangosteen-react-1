@@ -32,20 +32,14 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   const labelForId = `form-item-${inputType}-sms-code`
   const { throttledEmit } = useGlobalHintsBus()
 
-  const onClickSendValidationCode = () => {
+  const onClickSendValidationCode = async () => {
     onClickSendCode?.()
-    if (!requestValidationCode) {
-      return
-    }
-    requestValidationCode?.().then(
-      // 开始倒计时
-      () => {
-        throttledEmit('validation_code_hint')
-      },
+    if (!requestValidationCode) return
+    await (requestValidationCode as () => Promise<AxiosResponse<unknown>>)()
       // 请求失败
-      () => {}
-    )
+      .catch(() => {})
     // 开始倒计时
+    throttledEmit('validation_code_hint')
   }
   return (
     <section className={cn('form-item-sc', className)}>
