@@ -1,3 +1,5 @@
+import type { AxiosResponse } from 'axios'
+
 export type FormItemType = 'input' | 'emoji' | 'validateCodeSend' | 'optionSelector'
 export type InputType = 'text' | 'password' | 'email' | 'number'
 export interface SelectorOption<U = string> {
@@ -30,7 +32,11 @@ export type FormItemTypeProps<T extends FormItemType, U = string> = T extends 'i
         onChange?: (sign_in: number, sign: string) => void
       }
     : T extends 'validateCodeSend'
-      ? CommonFormItemTypeProps & { type?: 'validateCodeSend'; onClickSendCode?: () => void }
+      ? CommonFormItemTypeProps & {
+          type?: 'validateCodeSend'
+          requestValidationCode?: () => Promise<AxiosResponse<unknown>> | undefined
+          onClickSendCode?: () => void
+        }
       : T extends 'optionSelector'
         ? Omit<CommonFormItemTypeProps, 'value' | 'onChange'> & {
             type?: 'optionSelector'
@@ -46,7 +52,11 @@ export type FormItemTypePropsXxx = CommonFormItemTypeProps &
   (
     | { type: 'input'; inputType: InputType }
     | { type: 'emoji'; value: number; onChange: (sign_in: number, sign: string) => void }
-    | { type: 'validateCodeSend'; onClickSendCode?: () => void }
+    | {
+        type: 'validateCodeSend'
+        requestValidationCode?: () => Promise<AxiosResponse<unknown>>
+        onClickSendCode?: () => void
+      }
     | {
         type: 'optionSelector'
         ifOneLineLabel?: boolean

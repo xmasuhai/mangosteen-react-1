@@ -6,13 +6,12 @@ import { request } from '@/lib/request/request'
 import { FormContainer } from '@/components/form/FormContainer'
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore'
 import { cn } from 'cn'
-import type { SubmitEventHandler } from 'react'
+import React, { type SubmitEventHandler } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
 import { hasError } from '@/lib/validator/formValidateTools.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
-import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import { useSignInOperators } from '@/modules/sign_in/useSignInOperators.ts'
 
 interface Props {
@@ -30,7 +29,6 @@ const signInRules: FormRules<SignInFormData> = [
   { key: 'code', type: 'required', required: true, message: '验证码不能为空' },
   { key: 'code', type: 'length', min: 6, max: 6, message: '请输入六位证码' },
 ] as const
-const { throttledEmit } = useGlobalHintsBus()
 
 /**
  * 登录页面
@@ -47,21 +45,15 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     signInListener({ type: 'success', message: '成功发送验证码，请查收' })
   )
 
-  const onClickSendCode = async () => {
+  const requestValidationCode = () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
     if (hasError(lastError)) {
       return
     }
-    // TODO: 发送邮件获取验证码
-    const response = await request.post('/validation_codes', {
+    return request.post('/validation_codes', {
       email: lastData.email,
     })
-
-    console.log('onClickSendCode_______________________')
-    console.log('%c 3 -- response: ', 'color:#ff0;', response)
-    console.log('_______________________onClickSendCode')
-    throttledEmit('validation_code_hint')
   }
 
   const nav = useNavigate()
@@ -118,7 +110,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
             onChange: onChangeCode,
             onBlur: onBlurCode,
             onFocus: onFocusCode,
-            onClickSendCode,
+            requestValidationCode,
           }}
         />
 

@@ -10,6 +10,17 @@ interface Props<T extends FormItemType, U extends string | number = string> {
   formItemTypeProps: FormItemTypeProps<T, U>
 }
 
+/**
+ * @Description: 表单项组件
+ * @Description: 泛型组件 export function Xxx<T>(props: Props<T>) {}
+ * @Description: 仅渲染各个类型的表单项，提供表单项类型、属性；
+ * @Description: 仅传参，不提供各表单项内部逻辑；方便任意扩展表单项类型
+ * @Author: xmasuhai
+ * @Date: 2026-11-18 11:20:27
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-12 15:40:01
+ * @FilePath: src/components/form/item/FormItem.tsx
+ */
 export function FormItem<T extends FormItemType, U extends string | number = string>(
   props: Props<T, U>
 ) {

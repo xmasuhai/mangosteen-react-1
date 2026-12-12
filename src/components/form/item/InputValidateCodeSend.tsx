@@ -1,4 +1,7 @@
 import { cn } from 'cn'
+import React from 'react'
+import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
+import type { AxiosResponse } from 'axios'
 
 interface Props {
   // 仅用作区分 FormItemType 类型
@@ -10,6 +13,9 @@ interface Props {
   onBlur?: () => void
   onFocus?: () => void
   onClickSendCode?: () => void
+  requestValidationCode?: () => Promise<AxiosResponse<unknown>> | undefined
+  isSending?: boolean
+  countDown?: number
 }
 
 export const InputValidateCodeSend: React.FC<Props> = ({
@@ -19,10 +25,28 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onChange,
   onBlur,
   onFocus,
+  requestValidationCode,
   onClickSendCode,
 }) => {
   const inputType = 'text'
   const labelForId = `form-item-${inputType}-sms-code`
+  const { throttledEmit } = useGlobalHintsBus()
+
+  const onClickSendValidationCode = () => {
+    onClickSendCode?.()
+    if (!requestValidationCode) {
+      return
+    }
+    requestValidationCode?.().then(
+      // 开始倒计时
+      () => {
+        throttledEmit('validation_code_hint')
+      },
+      // 请求失败
+      () => {}
+    )
+    // 开始倒计时
+  }
   return (
     <section className={cn('form-item-sc', className)}>
       <label htmlFor={labelForId} className="form-label-sc">
@@ -42,7 +66,7 @@ export const InputValidateCodeSend: React.FC<Props> = ({
             errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
           )}
         />
-        <button type="button" onClick={onClickSendCode} className="grow-1 form-btn-sc">
+        <button type="button" onClick={onClickSendValidationCode} className="grow-1 form-btn-sc">
           发送验证码
         </button>
       </div>
