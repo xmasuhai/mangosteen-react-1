@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
 
@@ -27,20 +27,45 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
+  countDown = 5,
 }) => {
   const inputType = 'text'
   const labelForId = `form-item-${inputType}-sms-code`
   const { throttledEmit } = useGlobalHintsBus()
+  const [isCounting, setIsCounting] = useState<boolean>(false)
+  const [countdown, setCountdown] = useState<number>(countDown ?? 60)
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
     if (!requestValidationCode) return
+
     await (requestValidationCode as () => Promise<AxiosResponse<unknown>>)()
       // 请求失败
       .catch(() => {})
     // 开始倒计时
+    setIsCounting(true)
     throttledEmit('validation_code_hint')
   }
+  useEffect(() => {
+    if (!isCounting) {
+      return
+    }
+    let timer: number | undefined
+    timer = window.setTimeout(() => {
+      setCountdown((prev) => {
+        if (prev < 1) {
+          setIsCounting(false)
+          setCountdown(countDown ?? 60)
+          return countDown
+        }
+        return prev - 1
+      })
+    }, 1000)
+    return () => {
+      clearTimeout(timer)
+      timer = undefined
+    }
+  }, [isCounting, countdown, countDown])
   return (
     <section className={cn('form-item-sc', className)}>
       <label htmlFor={labelForId} className="form-label-sc">
@@ -60,11 +85,18 @@ export const InputValidateCodeSend: React.FC<Props> = ({
             errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
           )}
         />
-        <button type="button" onClick={onClickSendValidationCode} className="grow-1 form-btn-sc">
-          发送验证码
+        <button
+          type="button"
+          onClick={onClickSendValidationCode}
+          disabled={isCounting}
+          className={cn(
+            'form-btn-sc grow-1',
+            isCounting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+          )}>
+          {isCounting ? `倒计时 ${countdown} 秒后可重新发送` : '发送验证码'}
         </button>
       </div>
-      {<span className="form-item-error-sc w-fit buzz">{errorHint ?? <>&nbsp;</>}</span>}
+      {<span className="form-item-error-sc buzz w-fit">{errorHint ?? <>&nbsp;</>}</span>}
     </section>
   )
 }
