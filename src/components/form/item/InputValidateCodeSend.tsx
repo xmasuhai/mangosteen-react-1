@@ -17,7 +17,7 @@ interface Props {
   onClickSendCode?: () => void
   requestValidationCode?: () => Promise<AxiosResponse<unknown>> | undefined
   isSending?: boolean
-  countDown?: number
+  maxCountDown?: number
 }
 
 export const InputValidateCodeSend: React.FC<Props> = ({
@@ -29,11 +29,11 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
-  countDown = 5,
+  maxCountDown = 60,
 }) => {
   const { throttledEmit } = useGlobalHintsBus()
   const [isCounting, setIsCounting] = useState<boolean>(false)
-  const [countdown, setCountdown] = useState<number>(countDown ?? 60)
+  const [countdown, setCountdown] = useState<number>(maxCountDown ?? 60)
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
@@ -52,7 +52,7 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   const updateCounter = useEffectEvent(() => {
     if (countdown < 1) {
       setIsCounting(false)
-      setCountdown(5)
+      setCountdown(maxCountDown)
       return
     }
     setCountdown(countdown - 1)
@@ -81,8 +81,8 @@ export const InputValidateCodeSend: React.FC<Props> = ({
       setCountdown((prev) => {
         if (prev < 1) {
           setIsCounting(false)
-          setCountdown(countDown ?? 60)
-          return countDown
+          setCountdown(maxCountDown ?? 60)
+          return maxCountDown
         }
         return prev - 1
       })
@@ -90,7 +90,7 @@ export const InputValidateCodeSend: React.FC<Props> = ({
     return () => {
       clearTimeout(timer)
     }
-  }, [isCounting, countdown, countDown])
+  }, [isCounting, countdown, maxCountDown])
   */
 
   const SideButton = (
