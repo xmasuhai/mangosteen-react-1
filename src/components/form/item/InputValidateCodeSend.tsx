@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useEffectEvent, useState } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
 import { BarButton } from '@/components/ui/BarButton.tsx'
@@ -29,20 +29,11 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
-  countDown = 10,
+  countDown = 5,
 }) => {
   const { throttledEmit } = useGlobalHintsBus()
   const [isCounting, setIsCounting] = useState<boolean>(false)
   const [countdown, setCountdown] = useState<number>(countDown ?? 60)
-
-  /*
-  const inputType = 'text'
-  const labelForId = `form-item-${inputType}-sms-code`
-  const labelFor = `sms-code`
-  const errorHintBorderClass = cn(
-    errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
-  )
-  */
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
@@ -50,18 +41,43 @@ export const InputValidateCodeSend: React.FC<Props> = ({
 
     await (requestValidationCode as () => Promise<AxiosResponse<unknown>>)()
       // 请求失败
-      .catch(() => {})
-    // 开始倒计时
+      .catch((error) => {
+        throw error
+      })
+    // 开始倒计时，触发状态变化，触发 Effect 执行回调
     setIsCounting(true)
     throttledEmit('validation_code_hint')
   }
+
+  const updateCounter = useEffectEvent(() => {
+    if (countdown < 1) {
+      setIsCounting(false)
+      setCountdown(5)
+      return
+    }
+    setCountdown(countdown - 1)
+    console.log('timer_______________________')
+    console.log('%c 2 --> countdown: ', 'color:#0f0;', countdown)
+    console.log('_______________________timer')
+  })
 
   useEffect(() => {
     if (!isCounting) {
       return
     }
-    let timer: number | undefined
-    timer = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      updateCounter()
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [isCounting, countdown])
+
+  /*
+  // 同样可行
+  useEffect(() => {
+    if (!isCounting) {
+      return
+    }
+    const timer = window.setTimeout(() => {
       setCountdown((prev) => {
         if (prev < 1) {
           setIsCounting(false)
@@ -73,9 +89,9 @@ export const InputValidateCodeSend: React.FC<Props> = ({
     }, 1000)
     return () => {
       clearTimeout(timer)
-      timer = undefined
     }
   }, [isCounting, countdown, countDown])
+  */
 
   const SideButton = (
     <BarButton
@@ -104,33 +120,5 @@ export const InputValidateCodeSend: React.FC<Props> = ({
       inputClassName={cn('w-[9em]')}
       className={className}
     />
-
-    /*
-    <section className={cn('form-item-sc', className)}>
-      <label htmlFor={labelForId} className="form-label-sc">
-        验证码：
-      </label>
-      <div className="form-item-content-sc">
-        <input
-          type={inputType}
-          id={labelForId}
-          value={value}
-          onChange={(e) => onChange?.(e.target.value)}
-          onBlur={onBlur}
-          onFocus={onFocus}
-          placeholder="六位数字"
-          className={cn('form-input-text-sc w-[9em]', errorHintBorderClass)}
-        />
-        <BarButton
-          type="button"
-          text={isCounting ? `${countdown} 秒后可重新发送` : '发送验证码'}
-          onClick={onClickSendValidationCode}
-          disabled={isCounting}
-          className={cn('form-btn-sc grow-1')}
-        />
-      </div>
-      {<span className="form-item-error-sc buzz w-fit">{errorHint ?? <>&nbsp;</>}</span>}
-    </section>
-    */
   )
 }
