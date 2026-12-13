@@ -3,7 +3,7 @@
 
   // Override to include only test files and clear exclusions.
   // Include application declarations required by code imported in tests.
-  "include": ["src/**/__tests__/*", "src/**/*.d.ts", "env.d.ts"],
+  "include": ["src/**/__tests__/*", "src/hooks/useCountDown.ts", "src/**/*.d.ts", "env.d.ts"],
   "exclude": [],
 
   "compilerOptions": {
