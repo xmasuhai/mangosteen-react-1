@@ -54,6 +54,44 @@ describe('useCountDown', () => {
     expect(countdown.countdown).toBe(0)
   })
 
+  it('does not schedule a timer when started with zero seconds', () => {
+    act(() => countdown.start(0))
+
+    expect(countdown.countdown).toBe(0)
+    expect(countdown.isCounting).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('remains at one second until the deadline and cannot resume after expiration', () => {
+    act(() => countdown.start(1))
+
+    act(() => vi.advanceTimersByTime(999))
+    expect(countdown.countdown).toBe(1)
+    expect(countdown.isCounting).toBe(true)
+    expect(vi.getTimerCount()).toBe(1)
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(countdown.countdown).toBe(0)
+    expect(countdown.isCounting).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+
+    act(() => countdown.resume())
+    expect(countdown.isCounting).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('expires directly when the scheduled callback runs after the deadline', () => {
+    act(() => countdown.start(1))
+    expect(vi.getTimerCount()).toBe(1)
+
+    vi.setSystemTime(new Date('2026-12-13T00:00:02.000Z'))
+    act(() => vi.advanceTimersByTime(1000))
+
+    expect(countdown.countdown).toBe(0)
+    expect(countdown.isCounting).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
   it('pauses without counting elapsed wall time and resumes with the preserved remainder', () => {
     act(() => countdown.start())
     act(() => vi.advanceTimersByTime(750))
