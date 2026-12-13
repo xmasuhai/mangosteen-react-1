@@ -17,7 +17,7 @@ interface Props {
   onClickSendCode?: () => void
   requestValidationCode?: () => Promise<AxiosResponse<unknown>> | undefined
   isSending?: boolean
-  maxCountDown?: number
+  initialCountdown?: number
 }
 
 export const InputValidateCodeSend: React.FC<Props> = ({
@@ -29,12 +29,13 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
-  maxCountDown = 10,
+  initialCountdown = 10,
 }) => {
   const { throttledEmit } = useGlobalHintsBus()
   const [started, setStarted] = useState<Date | undefined>(undefined)
-  const [countdown, setCountdown] = useState<number>(maxCountDown)
+  const [countdown, setCountdown] = useState<number>(initialCountdown)
   const timer = useRef<number | undefined>(undefined)
+  const isCounting = Boolean(started)
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
@@ -50,23 +51,25 @@ export const InputValidateCodeSend: React.FC<Props> = ({
     throttledEmit('validation_code_hint')
   }
 
-  const isCounting = Boolean(started)
   const clearTimer = () => {
+    if (!timer.current) {
+      return
+    }
     window.clearInterval(timer.current)
     timer.current = undefined
   }
   const updateCounter = useEffectEvent(() => {
-    if (!started) {
+    if (!isCounting) {
       return clearTimer()
     }
-    const seconds = Math.round((new Date().getTime() - started.getTime()) / 1000)
-    const currentCountdown = maxCountDown - seconds
-    if (currentCountdown < 0) {
+    const elapsedSeconds = Math.round((new Date().getTime() - started!.getTime()) / 1000)
+    const remainingSeconds = initialCountdown - elapsedSeconds
+    if (remainingSeconds < 0) {
       setStarted(undefined)
-      setCountdown(maxCountDown)
+      setCountdown(initialCountdown)
       return
     }
-    setCountdown(currentCountdown)
+    setCountdown(remainingSeconds)
   })
 
   useEffect(() => {
