@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import React, { useEffect, useEffectEvent, useState } from 'react'
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
 import { BarButton } from '@/components/ui/BarButton.tsx'
@@ -29,11 +29,12 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   onFocus,
   requestValidationCode,
   onClickSendCode,
-  maxCountDown = 60,
+  maxCountDown = 10,
 }) => {
   const { throttledEmit } = useGlobalHintsBus()
-  const [isCounting, setIsCounting] = useState<boolean>(false)
-  const [countdown, setCountdown] = useState<number>(maxCountDown ?? 60)
+  const [started, setStarted] = useState<Date | undefined>(undefined)
+  const [countdown, setCountdown] = useState<number>(maxCountDown)
+  const timer = useRef<number | undefined>(undefined)
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
@@ -45,53 +46,37 @@ export const InputValidateCodeSend: React.FC<Props> = ({
         throw error
       })
     // 开始倒计时，触发状态变化，触发 Effect 执行回调
-    setIsCounting(true)
+    setStarted(new Date())
     throttledEmit('validation_code_hint')
   }
 
+  const isCounting = Boolean(started)
+  const clearTimer = () => {
+    window.clearInterval(timer.current)
+    timer.current = undefined
+  }
   const updateCounter = useEffectEvent(() => {
-    if (countdown < 1) {
-      setIsCounting(false)
-      setCountdown(maxCountDown)
+    if (!started) {
+      return clearTimer()
+    }
+    const seconds = Math.round((new Date().getTime() - started.getTime()) / 1000)
+    const currentCountdown = maxCountDown - seconds
+    if (currentCountdown < 0) {
+      setStarted(undefined)
       return
     }
-    setCountdown(countdown - 1)
-    console.log('timer_______________________')
-    console.log('%c 2 --> countdown: ', 'color:#0f0;', countdown)
-    console.log('_______________________timer')
+    setCountdown(currentCountdown)
   })
 
   useEffect(() => {
     if (!isCounting) {
-      return
+      return clearTimer()
     }
-    const timer = window.setTimeout(() => {
+    timer.current = window.setInterval(() => {
       updateCounter()
     }, 1000)
-    return () => clearTimeout(timer)
-  }, [isCounting, countdown])
-
-  /*
-  // 同样可行
-  useEffect(() => {
-    if (!isCounting) {
-      return
-    }
-    const timer = window.setTimeout(() => {
-      setCountdown((prev) => {
-        if (prev < 1) {
-          setIsCounting(false)
-          setCountdown(maxCountDown ?? 60)
-          return maxCountDown
-        }
-        return prev - 1
-      })
-    }, 1000)
-    return () => {
-      clearTimeout(timer)
-    }
-  }, [isCounting, countdown, maxCountDown])
-  */
+    return clearTimer
+  }, [isCounting])
 
   const SideButton = (
     <BarButton
