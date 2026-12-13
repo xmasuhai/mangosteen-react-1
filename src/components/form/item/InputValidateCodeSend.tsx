@@ -1,11 +1,10 @@
 import { cn } from 'cn'
-import React, { useEffect, useEffectEvent, useRef, useState } from 'react'
+import React from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
 import { BarButton } from '@/components/ui/BarButton.tsx'
 import { InputText } from '@/components/form/item/InputText.tsx'
 import { useCountDown } from '@/hooks/useCountDown.ts'
-import { start } from 'node:repl'
 
 interface Props {
   // 仅用作区分 FormItemType 类型
