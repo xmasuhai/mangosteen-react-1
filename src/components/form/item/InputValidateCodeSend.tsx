@@ -4,6 +4,8 @@ import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosResponse } from 'axios'
 import { BarButton } from '@/components/ui/BarButton.tsx'
 import { InputText } from '@/components/form/item/InputText.tsx'
+import { useCountDown } from '@/hooks/useCountDown.ts'
+import { start } from 'node:repl'
 
 interface Props {
   // 仅用作区分 FormItemType 类型
@@ -32,55 +34,19 @@ export const InputValidateCodeSend: React.FC<Props> = ({
   initialCountdown = 10,
 }) => {
   const { throttledEmit } = useGlobalHintsBus()
-  const [started, setStarted] = useState<Date | undefined>(undefined)
-  const [countdown, setCountdown] = useState<number>(initialCountdown)
-  const timer = useRef<number | undefined>(undefined)
-  const isCounting = Boolean(started)
+  const { countdown, isCounting, start: startCountdown } = useCountDown(initialCountdown)
 
   const onClickSendValidationCode = async () => {
     onClickSendCode?.()
     if (!requestValidationCode) return
-
     await (requestValidationCode as () => Promise<AxiosResponse<unknown>>)()
       // 请求失败
       .catch((error) => {
         throw error
       })
-    // 开始倒计时，触发状态变化，触发 Effect 执行回调
-    setStarted(new Date())
+    startCountdown()
     throttledEmit('validation_code_hint')
   }
-
-  const clearTimer = () => {
-    if (!timer.current) {
-      return
-    }
-    window.clearInterval(timer.current)
-    timer.current = undefined
-  }
-  const updateCounter = useEffectEvent(() => {
-    if (!isCounting) {
-      return clearTimer()
-    }
-    const elapsedSeconds = Math.round((new Date().getTime() - started!.getTime()) / 1000)
-    const remainingSeconds = initialCountdown - elapsedSeconds
-    if (remainingSeconds < 0) {
-      setStarted(undefined)
-      setCountdown(initialCountdown)
-      return
-    }
-    setCountdown(remainingSeconds)
-  })
-
-  useEffect(() => {
-    if (!isCounting) {
-      return clearTimer()
-    }
-    timer.current = window.setInterval(() => {
-      updateCounter()
-    }, 1000)
-    return clearTimer
-  }, [isCounting])
 
   const SideButton = (
     <BarButton
