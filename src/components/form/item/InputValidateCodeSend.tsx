@@ -63,6 +63,7 @@ export const InputValidateCodeSend: React.FC<Props> = ({
     const currentCountdown = maxCountDown - seconds
     if (currentCountdown < 0) {
       setStarted(undefined)
+      setCountdown(maxCountDown)
       return
     }
     setCountdown(currentCountdown)
