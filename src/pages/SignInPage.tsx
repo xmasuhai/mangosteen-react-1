@@ -13,6 +13,7 @@ import { hasError } from '@/lib/validator/formValidateTools.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
 import { useSignInOperators } from '@/modules/sign_in/useSignInOperators.ts'
+import type { AxiosError } from 'axios'
 
 interface Props {
   className?: string
@@ -57,6 +58,15 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
   }
 
   const nav = useNavigate()
+  const onSubmitError = (error: AxiosError) => {
+    if (error.response) {
+      console.log('onSubmitError_______________________')
+      console.log('%c 3 -- error.response: ', 'color:#ff0;', error.response)
+      console.log('_______________________onSubmitError')
+    }
+    throw error
+  }
+
   const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
     revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
@@ -64,22 +74,24 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
     const freshError = useSignInStore.getState().error
     const freshData = useSignInStore.getState().data
     if (!hasError(freshError)) {
-      await request.post('/api/v1/session', freshData)
-      // TODO 保存 JWT 作为登录凭证
+      const response = await request
+        .post<{ jwt: string }>('/session', freshData)
+        .catch(onSubmitError)
+      window.localStorage.setItem('jwt', response.data.jwt)
       await nav('/home')
     }
   }
 
   return (
-    <div className={cn('container w-screen h-screen relative', className)}>
+    <div className={cn('relative container h-screen w-screen', className)}>
       <GradientBanner>
         <TopNav title="登录" icon={Icon} />
       </GradientBanner>
 
       {/* logo */}
-      <section className="text-center pt-[40px] pb-[1em]">
-        <SvgIcon name="mangosteen" className="inline w-[64px] h-[68px]" />
-        <h1 className="text-[2em] color-[var(--app-name-text)] font-bold">山竹记账</h1>
+      <section className="pt-[40px] pb-[1em] text-center">
+        <SvgIcon name="mangosteen" className="inline h-[68px] w-[64px]" />
+        <h1 className="color-[var(--app-name-text)] text-[2em] font-bold">山竹记账</h1>
       </section>
 
       {/* 表单 */}
