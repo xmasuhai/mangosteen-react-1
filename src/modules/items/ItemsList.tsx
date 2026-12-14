@@ -5,6 +5,7 @@ import { cn } from 'cn'
 import styled from 'styled-components'
 import useSWRInfinite from 'swr/infinite'
 import React from 'react'
+import { LoadMoreButton } from '@/modules/items/LoadMoreButton.tsx'
 
 interface Props {
   startDate: string
@@ -26,9 +27,8 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
   // SWR key
   const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
     if (prev) {
-      const sentCount =
-        (prev.data.pager.page - 1) * prev.data.pager.per_page + prev.data.resources.length
-      const count = prev.data.pager.count
+      const sentCount = (prev.pager.page - 1) * prev.pager.per_page + prev.resources.length
+      const count = prev.pager.count
       if (sentCount >= count) {
         return null
       }
@@ -106,27 +106,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
 
         {errorTip}
 
-        <li className="px-1em pt-2em mb-2em text-center">
-          <button
-            disabled={!hasMore || (inLoadingState && !hasMore)}
-            onClick={loadMore}
-            className={cn(
-              'primary-btn flex items-center justify-center',
-              hasMore && !inLoadingState ? '' : 'disabled'
-            )}>
-            {!hasMore && !inLoadingState ? (
-              '没有更多数据了'
-            ) : inLoadingState ? (
-              <InLoading
-                direction="horizontal"
-                hasRainbow={false}
-                className="size-1em flex text-1em fill-white"
-              />
-            ) : (
-              '加载更多'
-            )}
-          </button>
-        </li>
+        <LoadMoreButton hasMore={hasMore} inLoadingState={inLoadingState} loadMore={loadMore} />
       </ol>
     )
   }
