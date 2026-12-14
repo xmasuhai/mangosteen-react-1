@@ -120,8 +120,8 @@ pnpm install
 
 ```bash
 pnpm dev
-# mock 接口环境
 pnpm dev --mode mock
+pnpm dev --mode staging
 ```
 
 ### 代码检查

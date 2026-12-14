@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-axios.defaults.baseURL = __IS_DEV__ ? '/api/v1' : 'https://xx.xxx.xxx.xx:x0x0/api/v1'
+axios.defaults.baseURL = import.meta.env.VITE_API_PRIFFIX
 // axios.defaults.headers.common.Authorization = AUTH_TOKEN
 axios.defaults.headers.post['Content-Type'] = 'application/json'
 axios.defaults.timeout = 2500

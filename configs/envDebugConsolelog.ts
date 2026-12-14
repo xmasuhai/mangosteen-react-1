@@ -1,18 +1,16 @@
-import { command } from '@antfu/eslint-config'
-
 type envParams = {
-  enable: boolean
+  enable?: boolean
   command: 'build' | 'serve'
   mode: string
   env: Record<string, string>
 }
 
 /**
- * @Description:
+ * @Description: 环境调试
  * @Author: xmasuhai
  * @Date: 2026-12-14 10:56:29
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 11:00:49
+ * @LastEditTime: 2026-12-14 11:36:15
  * @FilePath: configs/envDebugConsolelog.ts
  */
 export const envDebugConsolelog = ({ enable = false, command, mode, env }: envParams) => {

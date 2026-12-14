@@ -1,7 +1,8 @@
-import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 import { defineConfig, UserConfigExport, ConfigEnv, loadEnv } from 'vite'
 import { genVitePlugins } from './configs/genVitePlugins.ts'
 import { envDebugConsolelog } from './configs/envDebugConsolelog.ts'
+import { genViteResolveConfig } from './configs/genViteResolveConfig.ts'
+import { genViteCssConfig } from './configs/genViteCssConfig.ts'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command, mode }: ConfigEnv) => {
@@ -25,28 +26,7 @@ export default defineConfig(({ command, mode }: ConfigEnv) => {
         },
       },
     },
-    resolve: {
-      // 开启 Vite 8 的原生 tsconfig 路径解析支持
-      tsconfigPaths: true,
-      alias: {
-        'react/compiler-runtime': 'react-compiler-runtime',
-        '@': fileURLToPath(new URL('./src', import.meta.url)),
-      },
-    },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          // 自定义 importers 解析 @/ 别名
-          importers: [
-            {
-              findFileUrl(url) {
-                if (!url.startsWith('@/')) return null
-                return new URL(url.substring(2), pathToFileURL('./src'))
-              },
-            },
-          ],
-        },
-      },
-    },
+    resolve: genViteResolveConfig(),
+    css: genViteCssConfig(),
   }
 }) satisfies UserConfigExport
