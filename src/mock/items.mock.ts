@@ -1,4 +1,4 @@
-import type { Item, Resources, ResponseData } from '@/global.d.ts'
+import type { Item, Resources } from '@/global.d.ts'
 import { customFaker } from '@/mock/fake/customFaker'
 import type { ResponseParams } from '@/mock/mockType'
 import { defineMock } from 'vite-plugin-mock-dev-server'
@@ -36,15 +36,12 @@ export const createItemsMockResponse = (
   const sentCount = (page - 1) * perPage
   const rest = count - sentCount
   return {
-    code: 0,
     mock: true,
-    data: {
-      resources: rest > 0 ? createMockItemList(Math.min(rest, perPage), attrs) : [],
-      pager: {
-        page,
-        per_page: perPage,
-        count,
-      },
+    resources: rest > 0 ? createMockItemList(Math.min(rest, perPage), attrs) : [],
+    pager: {
+      page,
+      per_page: perPage,
+      count,
     },
   }
 }
@@ -64,7 +61,7 @@ export default defineMock([
     method: 'get',
     status: 200,
     delay: 1800,
-    body({ query }: ResponseParams): ResponseData<Partial<Resources<Item>>> {
+    body({ query }: ResponseParams): Partial<Resources<Item>> {
       return createItemsMockResponse({
         count: 24,
         perPage: 10,

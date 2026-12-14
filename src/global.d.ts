@@ -1,11 +1,19 @@
 /* TODO: 使用vite plugin 自动生成类型 */
 
+export type JSONValue =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: JSONValue }
+  | JSONValue[]
+
 // 请求资源
-export interface Resource<T> {
+export interface Resource<T extends JSONValue> {
   resource: T
 }
 
-export interface Resources<T> {
+export interface Resources<T extends JSONValue> {
   resources: T[]
   pager: {
     page: number
@@ -58,14 +66,6 @@ export interface ResponseData<T> {
   code: number
   data: T
 }
-
-export type JSONValue =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: JSONValue }
-  | JSONValue[]
 
 export declare module 'react' {
   interface CSSProperties {

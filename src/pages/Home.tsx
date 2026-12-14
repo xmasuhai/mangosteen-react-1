@@ -2,11 +2,12 @@ import pig from '@/assets/icons/pig.svg'
 import { cn } from 'cn'
 import useSWR from 'swr'
 import { request } from '@/lib/request/request'
-import type { Item, Resource, Resources, ResponseData, User } from '@/global'
+import type { Item, Resource, Resources, User } from '@/global'
 import { Navigate } from 'react-router-dom'
 import { useTitle } from '@/hooks/useTitle'
 import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
+import React from 'react'
 
 interface Props {
   title?: string
@@ -16,13 +17,22 @@ export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(
-    '/api/v1/me',
-    async (path) => (await request.get<ResponseData<Resource<User>>>(path))?.data?.data
+    '/me',
+    async (path) =>
+      (
+        await request.get<Resource<User>>(path, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('jwt')}` },
+        })
+      )?.data?.resource
   )
+
+  console.log('Home_______________________')
+  console.log('%c 3 -- meData: ', 'color:#ff0;', meData)
+  console.log('_______________________Home')
+
   // 为两个页面的请求设置不同的 Key 查询参数&scene=verify-不与跳转后页面相同请求互相干扰
-  const getItemKey = (meData: unknown) => (meData ? '/api/v1/items?page=1&scene=verify' : null)
-  const itemFetch = async (path: string) =>
-    (await request.get<ResponseData<Resources<Item>>>(path))?.data
+  const getItemKey = (meData: unknown) => (meData ? '/items?page=1&scene=verify' : null)
+  const itemFetch = async (path: string) => (await request.get<Resources<Item>>(path))?.data
   const {
     data: itemsData,
     /* error: itemsError, */ isLoading: isLoadingItems,
@@ -37,7 +47,7 @@ export const Home: React.FC<Props> = ({ title }) => {
     )
   }
 
-  if (itemsData?.data?.resources?.[0]) {
+  if (itemsData?.resources?.[0]) {
     return <Navigate to="/items" />
   }
 
