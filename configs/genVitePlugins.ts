@@ -14,13 +14,15 @@ import { consoleBanner } from 'vite-plugin-console-banner'
  * @Author: xmasuhai
  * @Date: 2026-12-07 16:42:54
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 09:42:49
+ * @LastEditTime: 2026-12-14 10:51:48
  * @FilePath: configs/genVitePlugins.ts
  */
 export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
   command,
+  mode,
 }: {
   command: 'build' | 'serve'
+  mode: string
 }) => [
   svgsprites({
     noOptimizeList: noOptimizeIconList,
@@ -34,11 +36,11 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
 
   mockDevServerPlugin({
     dir: './src/mock',
-    enabled: command === 'serve',
+    enabled: command === 'serve' && mode === 'mock',
     reload: true,
-    prefix: ['/api/mock'], // 只处理这些前缀的请求
-    awaitInitialLoad: command === 'serve',
-    exclude: ['**/*.d.{js,ts,cjs,mjs,json,json5}'],
+    prefix: ['/api/v1'], // 只处理这些前缀的请求
+    awaitInitialLoad: command === 'serve' && mode === 'mock',
+    exclude: ['**/*.d.{js,ts,cjs,mjs,json,json5}', '**/node_modules/**'],
   }),
 
   consoleBanner({

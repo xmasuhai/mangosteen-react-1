@@ -7,7 +7,7 @@ axios.defaults.timeout = 2500
 
 export const axiosInstance = axios.create({
   // baseURL: 'https://some-domain.com/api/',
-  baseURL: '/api/v1',
+  baseURL: import.meta.env.VITE_API_PRIFFIX,
   // timeout: 1000,
   // headers: { 'X-Custom-Header': 'fooBar' },
 })
