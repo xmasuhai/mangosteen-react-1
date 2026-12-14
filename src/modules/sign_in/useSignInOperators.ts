@@ -6,6 +6,7 @@ import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
 import { useNavigate } from 'react-router-dom'
 import type { SubmitEventHandler } from 'react'
+import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -16,7 +17,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 12:20:29
+ * @LastEditTime: 2026-12-14 12:38:15
  * @FilePath: src/modules/sign_in/useSignInOperators.ts
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -74,6 +75,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   }
 
   const nav = useNavigate()
+  const { throttledEmit } = useGlobalHintsBus()
   const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
     revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
@@ -85,6 +87,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
         .post<{ jwt: string }>('/session', freshData)
         .catch(onSubmitError)
       window.localStorage.setItem('jwt', response.data.jwt)
+      throttledEmit('sign_in_hint')
       await nav('/home')
     }
   }

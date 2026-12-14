@@ -36,6 +36,7 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
   useNanoEvent('validation_code_hint', () =>
     signInListener({ type: 'success', message: '成功发送验证码，请查收' })
   )
+  useNanoEvent('sign_in_hint', () => signInListener({ type: 'success', message: '登录成功' }))
 
   const {
     onChangeEmail,
