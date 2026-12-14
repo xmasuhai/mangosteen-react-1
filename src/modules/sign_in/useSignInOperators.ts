@@ -1,5 +1,11 @@
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore.ts'
-import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
+import type { FormErrorsType, FormRules } from '@/lib/validator/formValidateTypes.ts'
+import { hasError } from '@/lib/validator/formValidateTools.ts'
+import { request } from '@/lib/request/request.ts'
+import type { AxiosError } from 'axios'
+import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
+import { useNavigate } from 'react-router-dom'
+import type { SubmitEventHandler } from 'react'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -10,7 +16,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 22:15:01
+ * @LastEditTime: 2026-12-14 12:20:29
  * @FilePath: src/modules/sign_in/useSignInOperators.ts
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -18,6 +24,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     data: lastData,
     error: lastError,
     setData,
+    setError,
     clearError,
     revalidateFormItems,
   } = useSignInStore()
@@ -48,6 +55,40 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     clearError('code')
   }
 
+  const requestValidationCode = () => {
+    /* 验证邮箱格式是否正确 */
+    revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
+    if (hasError(lastError)) {
+      return
+    }
+    return request.post('/validation_codes', {
+      email: lastData.email,
+    })
+  }
+
+  const onSubmitError = async (error: AxiosError<{ errors: FormErrorsType<typeof lastData> }>) => {
+    if (error.response) {
+      await responseErrorHandler({ error, setError })
+    }
+    throw error
+  }
+
+  const nav = useNavigate()
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
+    e.preventDefault()
+    revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
+    // 注意过期的闭包 lastData、lastError 都是闭包，不能直接使用，需要用 useSignInStore.getState() 获取最新状态
+    const freshError = useSignInStore.getState().error
+    const freshData = useSignInStore.getState().data
+    if (!hasError(freshError)) {
+      const response = await request
+        .post<{ jwt: string }>('/session', freshData)
+        .catch(onSubmitError)
+      window.localStorage.setItem('jwt', response.data.jwt)
+      await nav('/home')
+    }
+  }
+
   return {
     onChangeEmail,
     onBlurEmail,
@@ -55,5 +96,9 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     onChangeCode,
     onBlurCode,
     onFocusCode,
+    requestValidationCode,
+    onSubmit,
+    lastData,
+    lastError,
   }
 }

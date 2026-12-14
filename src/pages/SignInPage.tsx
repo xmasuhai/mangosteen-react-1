@@ -2,18 +2,14 @@ import { FormItem } from '@/components/form/item/FormItem'
 import { GradientBanner } from '@/components/GradientBanner'
 import { SvgIcon } from '@/components/SvgIcon'
 import { TopNav } from '@/components/TopNav'
-import { request } from '@/lib/request/request'
 import { FormContainer } from '@/components/form/FormContainer'
-import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore'
+import { type SignInFormData } from '@/stores/useSignInStore'
 import { cn } from 'cn'
-import React, { type SubmitEventHandler } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React from 'react'
 import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
-import { hasError } from '@/lib/validator/formValidateTools.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
 import { useSignInOperators } from '@/modules/sign_in/useSignInOperators.ts'
-import type { AxiosError } from 'axios'
 
 interface Props {
   className?: string
@@ -37,50 +33,22 @@ const signInRules: FormRules<SignInFormData> = [
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />
 
-  const { data: lastData, error: lastError, revalidateFormItems } = useSignInStore()
-
-  const { onChangeEmail, onBlurEmail, onFocusEmail, onChangeCode, onBlurCode, onFocusCode } =
-    useSignInOperators({ signInRules })
-
   useNanoEvent('validation_code_hint', () =>
     signInListener({ type: 'success', message: '成功发送验证码，请查收' })
   )
 
-  const requestValidationCode = () => {
-    /* 验证邮箱格式是否正确 */
-    revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
-    if (hasError(lastError)) {
-      return
-    }
-    return request.post('/validation_codes', {
-      email: lastData.email,
-    })
-  }
-
-  const nav = useNavigate()
-  const onSubmitError = (error: AxiosError) => {
-    if (error.response) {
-      console.log('onSubmitError_______________________')
-      console.log('%c 3 -- error.response: ', 'color:#ff0;', error.response)
-      console.log('_______________________onSubmitError')
-    }
-    throw error
-  }
-
-  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
-    e.preventDefault()
-    revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
-    // 注意过期的闭包 lastData、lastError 都是闭包，不能直接使用，需要用 useSignInStore.getState() 获取最新状态
-    const freshError = useSignInStore.getState().error
-    const freshData = useSignInStore.getState().data
-    if (!hasError(freshError)) {
-      const response = await request
-        .post<{ jwt: string }>('/session', freshData)
-        .catch(onSubmitError)
-      window.localStorage.setItem('jwt', response.data.jwt)
-      await nav('/home')
-    }
-  }
+  const {
+    onChangeEmail,
+    onBlurEmail,
+    onFocusEmail,
+    onChangeCode,
+    onBlurCode,
+    onFocusCode,
+    requestValidationCode,
+    onSubmit,
+    lastData,
+    lastError,
+  } = useSignInOperators({ signInRules })
 
   return (
     <div className={cn('relative container h-screen w-screen', className)}>
