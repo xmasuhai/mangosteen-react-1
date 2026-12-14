@@ -37,6 +37,7 @@ export const createItemsMockResponse = (
   const rest = count - sentCount
   return {
     code: 0,
+    mock: true,
     data: {
       resources: rest > 0 ? createMockItemList(Math.min(rest, perPage), attrs) : [],
       pager: {
@@ -56,7 +57,7 @@ export default defineMock([
     delay: 800,
     // 模拟错误添加查询参数 `/api/v1/items?page=${pageIndex + 1}&error=true`
     validator: (request) => request.query.error === 'true' /* || request.query.page === '2' */,
-    body: {},
+    body: { mock: true },
   },
   {
     url: '/api/v1/items',

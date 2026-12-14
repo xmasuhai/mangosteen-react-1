@@ -8,6 +8,7 @@ export default defineMock({
   delay: 1800,
   body(): ResponseData<Resource<User>> {
     return {
+      mock: true,
       code: 0,
       data: {
         resource: {

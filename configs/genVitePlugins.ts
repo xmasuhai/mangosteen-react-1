@@ -14,7 +14,7 @@ import { consoleBanner } from 'vite-plugin-console-banner'
  * @Author: xmasuhai
  * @Date: 2026-12-07 16:42:54
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 16:52:21
+ * @LastEditTime: 2026-12-14 09:42:49
  * @FilePath: configs/genVitePlugins.ts
  */
 export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
@@ -36,6 +36,7 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
     dir: './src/mock',
     enabled: command === 'serve',
     reload: true,
+    prefix: ['/api/mock'], // 只处理这些前缀的请求
     awaitInitialLoad: command === 'serve',
     exclude: ['**/*.d.{js,ts,cjs,mjs,json,json5}'],
   }),
