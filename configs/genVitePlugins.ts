@@ -14,7 +14,7 @@ import { consoleBanner } from 'vite-plugin-console-banner'
  * @Author: xmasuhai
  * @Date: 2026-12-07 16:42:54
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 10:51:48
+ * @LastEditTime: 2026-12-14 11:13:44
  * @FilePath: configs/genVitePlugins.ts
  */
 export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
@@ -34,6 +34,7 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
     presets: [reactCompilerPreset({ target: '18' })],
   }),
 
+  // 仅 mock 环境有效 pnpm dev --mode mock
   mockDevServerPlugin({
     dir: './src/mock',
     enabled: command === 'serve' && mode === 'mock',
