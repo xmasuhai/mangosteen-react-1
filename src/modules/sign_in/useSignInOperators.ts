@@ -7,6 +7,8 @@ import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
 import { useNavigate } from 'react-router-dom'
 import type { SubmitEventHandler } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
+import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
+import { signInListener } from '@/modules/sign_in/signInListener.ts'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -17,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 12:38:15
+ * @LastEditTime: 2026-12-14 21:03:16
  * @FilePath: src/modules/sign_in/useSignInOperators.ts
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -75,6 +77,12 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   }
 
   const nav = useNavigate()
+
+  useNanoEvent('validation_code_hint', () =>
+    signInListener({ type: 'success', message: '成功发送验证码，请查收' })
+  )
+  useNanoEvent('sign_in_hint', () => signInListener({ type: 'success', message: '登录成功' }))
+  useNanoEvent('error_jwt_hint', () => signInListener({ type: 'error', message: '无效登录凭证' }))
   const { throttledEmit } = useGlobalHintsBus()
   const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
@@ -86,6 +94,10 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
       const response = await request
         .post<{ jwt: string }>('/session', freshData)
         .catch(onSubmitError)
+      if (!response.data.jwt) {
+        throttledEmit('error_jwt_hint')
+        return
+      }
       window.localStorage.setItem('jwt', response.data.jwt)
       throttledEmit('sign_in_hint')
       await nav('/home')

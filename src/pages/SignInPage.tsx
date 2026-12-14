@@ -7,8 +7,6 @@ import { type SignInFormData } from '@/stores/useSignInStore'
 import { cn } from 'cn'
 import React from 'react'
 import type { FormRules } from '@/lib/validator/formValidateTypes.ts'
-import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
-import { signInListener } from '@/modules/sign_in/signInListener.ts'
 import { useSignInOperators } from '@/modules/sign_in/useSignInOperators.ts'
 
 interface Props {
@@ -32,12 +30,6 @@ const signInRules: FormRules<SignInFormData> = [
  */
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />
-
-  useNanoEvent('validation_code_hint', () =>
-    signInListener({ type: 'success', message: '成功发送验证码，请查收' })
-  )
-  useNanoEvent('sign_in_hint', () => signInListener({ type: 'success', message: '登录成功' }))
-
   const {
     onChangeEmail,
     onBlurEmail,

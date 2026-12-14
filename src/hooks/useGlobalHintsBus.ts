@@ -25,6 +25,7 @@ export type HintPayload = undefined | string | Partial<HintParams>
 export interface GlobalHintsEvents {
   hint: (payload?: HintPayload) => void
   error_hint: (payload?: HintPayload) => void
+  error_jwt_hint: (payload?: HintPayload) => void
   sign_in_hint: (payload?: HintPayload) => void
   validation_code_hint: (payload?: HintPayload) => void
   // noPayloadEventName: () => void
