@@ -6,11 +6,11 @@ export default defineMock({
   method: 'post',
   status: 200,
   delay: 800,
-  body(): ResponseData<{ jwt: string }> {
+  body(): ResponseData<{ jwt: string; mock: true }> {
     return {
       code: 200,
-      mock: true,
       data: {
+        mock: true,
         jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKx',
       },
     }

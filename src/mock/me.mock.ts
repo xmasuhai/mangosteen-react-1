@@ -6,11 +6,11 @@ export default defineMock({
   method: 'get',
   status: 200,
   delay: 1800,
-  body(): ResponseData<Resource<User>> {
+  body(): ResponseData<Resource<User> & { mock: boolean }> {
     return {
-      mock: true,
       code: 0,
       data: {
+        mock: true,
         resource: {
           id: 1,
           name: 'frank',
