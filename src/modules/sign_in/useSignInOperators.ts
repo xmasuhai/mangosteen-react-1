@@ -19,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 21:03:16
+ * @LastEditTime: 2026-12-14 22:13:14
  * @FilePath: src/modules/sign_in/useSignInOperators.ts
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -62,7 +62,8 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
     if (hasError(lastError)) {
-      return
+      // promise 错误必须抛出；否则 return undefined 会被认为是成功
+      throw new Error('表单出错')
     }
     return request.post('/validation_codes', {
       email: lastData.email,

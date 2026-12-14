@@ -1,5 +1,5 @@
 import { PopUp } from '@/components/ui/PopUp'
-import { useId, useState } from 'react'
+import React, { useId, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 // 提前在模块顶层获取引用（只会执行一次）
