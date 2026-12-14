@@ -66,4 +66,5 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-export { ImportMeta, ImportMetaEnv, ViteTypeOptions }
+// 不用导出，直接使用，已在 tsconfig.json 中配置
+// export { ImportMeta, ImportMetaEnv, ViteTypeOptions }
