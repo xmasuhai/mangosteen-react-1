@@ -1,25 +1,28 @@
 import { InLoading } from '@/components/InLoading'
-import type { Item, Resources, ResponseData } from '@/global'
+import type { Item, Resources } from '@/global'
 import { request } from '@/lib/request/request'
 import { cn } from 'cn'
 import styled from 'styled-components'
 import useSWRInfinite from 'swr/infinite'
+import React from 'react'
 
 interface Props {
   startDate: string
   endDate: string
 }
+type ResourcesData = Resources<Item>
 
 const Div = styled.div`
   padding: 16px;
   text-align: center;
 `
 
-export const ItemsList: React.FC<Props> = ({
-  // startDate,
-  // endDate,
-}) => {
-  type ResourcesData = ResponseData<Resources<Item>>
+export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
+  console.log('ItemsList_______________________')
+  console.log('%c 2 --> startDate: ', 'color:#0f0;', startDate)
+  console.log('%c 4 --> endDate: ', 'color:#f00;', endDate)
+  console.log('_______________________ItemsList')
+
   // SWR key
   const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
     if (prev) {
@@ -30,7 +33,7 @@ export const ItemsList: React.FC<Props> = ({
         return null
       }
     }
-    return `/api/v1/items?page=${pageIndex + 1}`
+    return `/items?page=${pageIndex + 1}`
   }
   const fetcher = async (path: string) => (await request.get<ResourcesData>(path))?.data
   const {
@@ -47,7 +50,7 @@ export const ItemsList: React.FC<Props> = ({
   })
 
   const loadMore = () => {
-    setSize(size + 1)
+    void setSize(size + 1)
   }
   const errorTip = error && (
     <Div className="color-[var(--error-color)]">数据加载失败，请稍后刷新页面</Div>
@@ -63,9 +66,9 @@ export const ItemsList: React.FC<Props> = ({
       </div>
     )
   } else {
-    const lastPageData = resourcesData?.[size - 1]
-    const { page = 1, per_page = 0, count = 0 } = lastPageData?.data?.pager ?? {}
-    const resourceCount = lastPageData?.data?.resources?.length ?? 0
+    const lastPageData = resourcesData?.[size - 1] as ResourcesData
+    const { page, per_page, count } = lastPageData?.pager ?? { page: 1, per_page: 0, count: 0 }
+    const resourceCount = lastPageData?.resources?.length ?? 0
     const hasMore = (page - 1) * per_page + resourceCount < count
 
     return (
@@ -76,7 +79,7 @@ export const ItemsList: React.FC<Props> = ({
           '[&>li]:[--sibling-idx:calc(1*sibling-index())]',
           '[&>li>div:first-child]:bg-[oklch(70%_0.15_calc(var(--sibling-idx)*70))]'
         )}>
-        {resourcesData?.map(({ data: { resources, pager: _pager } = {} }, dataIndex) => {
+        {resourcesData?.map(({ resources, pager: _pager }, dataIndex) => {
           return resources?.map((item: Item) => (
             <li
               key={`${dataIndex}-${item.id}`}

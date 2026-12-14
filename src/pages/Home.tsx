@@ -26,10 +26,6 @@ export const Home: React.FC<Props> = ({ title }) => {
       )?.data?.resource
   )
 
-  console.log('Home_______________________')
-  console.log('%c 3 -- meData: ', 'color:#ff0;', meData)
-  console.log('_______________________Home')
-
   // 为两个页面的请求设置不同的 Key 查询参数&scene=verify-不与跳转后页面相同请求互相干扰
   const getItemKey = (meData: unknown) => (meData ? '/items?page=1&scene=verify' : null)
   const itemFetch = async (path: string) => (await request.get<Resources<Item>>(path))?.data
