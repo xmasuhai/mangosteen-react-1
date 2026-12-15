@@ -13,8 +13,8 @@ type RequestOptions = {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 22:11:00
- * @FilePath: src/lib/request/request.ts
+ * @LastEditTime: 2026-12-15 22:17:06
+ * @FilePath: src/lib/request/useRequest.ts
  */
 export const useRequest = (requestOptions?: RequestOptions) => {
   const { ifShowLoading } = requestOptions ?? { ifShowLoading: false }

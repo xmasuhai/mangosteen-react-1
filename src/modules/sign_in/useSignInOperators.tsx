@@ -1,7 +1,7 @@
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore.ts'
 import type { FormErrorsType, FormRules } from '@/lib/validator/formValidateTypes.ts'
 import { hasError } from '@/lib/validator/formValidateTools.ts'
-import { useRequest } from '@/lib/request/request.ts'
+import { useRequest } from '@/lib/request/useRequest.ts'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
 import { useNavigate } from 'react-router-dom'
@@ -19,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 18:37:08
+ * @LastEditTime: 2026-12-15 22:17:06
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {

@@ -1,7 +1,7 @@
 import pig from '@/assets/icons/pig.svg'
 import { cn } from 'cn'
 import useSWR from 'swr'
-import { useRequest } from '@/lib/request/request'
+import { useRequest } from '@/lib/request/useRequest.ts'
 import type { Item, Resource, Resources, User } from '@/global'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useTitle } from '@/hooks/useTitle'

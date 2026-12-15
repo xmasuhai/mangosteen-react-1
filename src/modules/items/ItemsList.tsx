@@ -1,5 +1,5 @@
 import type { Item, Resources } from '@/global'
-import { useRequest } from '@/lib/request/request'
+import { useRequest } from '@/lib/request/useRequest.ts'
 import { cn } from 'cn'
 import styled from 'styled-components'
 import useSWRInfinite from 'swr/infinite'
