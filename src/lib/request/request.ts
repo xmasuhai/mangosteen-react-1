@@ -1,8 +1,7 @@
 import type { JSONValue } from '@/global'
 import { axiosInstance } from '@/lib/request/axiosInstances'
 import { type AxiosRequestConfig } from 'axios'
-import { useContext } from 'react'
-import { LoadingContext } from '@/components/context/LoadingContext.ts'
+import { useLoadingStore } from '@/stores/useLoadingStore.ts'
 
 export const request = {
   get: <T extends unknown>(path: string, config?: AxiosRequestConfig<any, any>) => {
@@ -25,19 +24,19 @@ type RequestOptions = {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 17:45:28
+ * @LastEditTime: 2026-12-15 18:26:30
  * @FilePath: src/lib/request/request.ts
  */
 export const useRequest = ({ ifShowLoading = false }: RequestOptions) => {
-  const { showPopup, hidePopup } = useContext(LoadingContext)
+  const { setVisible } = useLoadingStore()
   return {
     get: <T extends unknown>(path: string, config?: AxiosRequestConfig<any, any>) => {
-      ifShowLoading && showPopup()
-      return axiosInstance.get<T>(path, config).finally(() => ifShowLoading && hidePopup())
+      ifShowLoading && setVisible(true)
+      return axiosInstance.get<T>(path, config).finally(() => ifShowLoading && setVisible(false))
     },
     post: <T extends unknown>(path: string, data?: JSONValue) => {
-      ifShowLoading && showPopup()
-      return axiosInstance.post<T>(path, data).finally(() => ifShowLoading && hidePopup())
+      ifShowLoading && setVisible(true)
+      return axiosInstance.post<T>(path, data).finally(() => ifShowLoading && setVisible(false))
     },
     patch: () => {},
     delete: () => {},

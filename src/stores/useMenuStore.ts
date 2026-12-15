@@ -5,7 +5,7 @@ interface Menu {
   setVisible: (visible: boolean) => void
 }
 
-export const useMenuStore = create<Menu>()((set, /* get */) => ({
+export const useMenuStore = create<Menu>()((set, _get) => ({
   visible: false,
   setVisible: (visible: boolean) => {
     set({ visible })

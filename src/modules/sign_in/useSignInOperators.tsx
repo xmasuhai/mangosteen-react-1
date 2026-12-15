@@ -19,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 17:50:07
+ * @LastEditTime: 2026-12-15 18:37:08
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -100,7 +100,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
       }
       window.localStorage.setItem('jwt', response.data.jwt)
       throttledEmit('sign_in_hint')
-      // await nav('/home')
+      await nav('/home')
     }
   }
 
