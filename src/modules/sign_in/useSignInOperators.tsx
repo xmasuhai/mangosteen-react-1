@@ -9,6 +9,8 @@ import type { SubmitEventHandler } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
+import { usePopup } from '@/hooks/usePopup.tsx'
+import { InLoading } from '@/components/InLoading.tsx'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -19,8 +21,8 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 22:13:14
- * @FilePath: src/modules/sign_in/useSignInOperators.ts
+ * @LastEditTime: 2026-12-15 13:36:40
+ * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   const {
@@ -58,6 +60,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     clearError('code')
   }
 
+  const { popup, showPopup, hidePopup } = usePopup(<InLoading />, false)
   const requestValidationCode = () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
@@ -65,9 +68,14 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
       // promise 错误必须抛出；否则 return undefined 会被认为是成功
       throw new Error('表单出错')
     }
-    return request.post('/validation_codes', {
-      email: lastData.email,
-    })
+    showPopup()
+    return request
+      .post('/validation_codes', {
+        email: lastData.email,
+      })
+      .finally(() => {
+        hidePopup()
+      })
   }
 
   const onSubmitError = async (error: AxiosError<{ errors: FormErrorsType<typeof lastData> }>) => {
@@ -77,14 +85,14 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     throw error
   }
 
-  const nav = useNavigate()
-
   useNanoEvent('validation_code_hint', () =>
     signInListener({ type: 'success', message: '成功发送验证码，请查收' })
   )
   useNanoEvent('sign_in_hint', () => signInListener({ type: 'success', message: '登录成功' }))
   useNanoEvent('error_jwt_hint', () => signInListener({ type: 'error', message: '无效登录凭证' }))
   const { throttledEmit } = useGlobalHintsBus()
+
+  const nav = useNavigate()
   const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
     revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
@@ -101,11 +109,12 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
       }
       window.localStorage.setItem('jwt', response.data.jwt)
       throttledEmit('sign_in_hint')
-      await nav('/home')
+      // await nav('/home')
     }
   }
 
   return {
+    popup,
     onChangeEmail,
     onBlurEmail,
     onFocusEmail,
