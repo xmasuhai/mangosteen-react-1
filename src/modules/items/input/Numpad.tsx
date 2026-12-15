@@ -3,7 +3,7 @@ import { useNumpadButtons } from '@/modules/items/input/numpad/useNumpadButtons'
 import { cn } from 'cn'
 import s from './Numpad.module.scss'
 import { useNanoEvent } from '@/hooks/useNanoEvent'
-import { numberLimitListener } from '@/modules/items/input/numpad/numberLimitListener'
+import { numberLimitListener } from '@/modules/items/input/numpad/numberLimitListener.ts'
 
 interface Props {
   className?: string
