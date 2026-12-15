@@ -5,13 +5,11 @@ import { request } from '@/lib/request/request.ts'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
 import { useNavigate } from 'react-router-dom'
-import type { SubmitEventHandler } from 'react'
+import { type SubmitEventHandler, useContext } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
-import { usePopup } from '@/hooks/usePopup.tsx'
-import { InLoading } from '@/components/InLoading.tsx'
-import { cn } from 'cn'
+import { LoadingContext } from '@/components/context/LoadingContext.ts'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -22,7 +20,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 16:04:49
+ * @LastEditTime: 2026-12-15 17:05:13
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -61,10 +59,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     clearError('code')
   }
 
-  const { popup, showPopup, hidePopup } = usePopup({
-    children: <InLoading className={cn('size-[2em]')} />,
-    position: 'center',
-  })
+  const { showPopup, hidePopup } = useContext(LoadingContext)
   const requestValidationCode = () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
@@ -118,7 +113,6 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   }
 
   return {
-    popup,
     onChangeEmail,
     onBlurEmail,
     onFocusEmail,

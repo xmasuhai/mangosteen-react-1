@@ -31,7 +31,6 @@ const signInRules: FormRules<SignInFormData> = [
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />
   const {
-    popup,
     onChangeEmail,
     onBlurEmail,
     onFocusEmail,
@@ -56,7 +55,6 @@ export const SignInPage: React.FC<Props> = ({ className }) => {
         <h1 className="color-[var(--app-name-text)] text-[2em] font-bold">山竹记账</h1>
       </section>
 
-      {popup}
       {/* 表单 */}
       <FormContainer onSubmit={onSubmit}>
         {/* 邮箱 */}
