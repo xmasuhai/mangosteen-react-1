@@ -75,7 +75,7 @@ export const DatePickerPopup: React.FC<Props> = ({
         <span onClick={() => onConfirm?.(valueTime.current.format('YYYY-MM-DD'))}>确认</span>
       </div>
 
-      {/* 日期选择 */}
+      {/* 日期选择器：年、月、日 */}
       <div className={cn('flex relative')}>
         <DateTimeColumn
           className="grow-1"

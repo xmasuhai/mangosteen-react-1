@@ -2,6 +2,7 @@ import { OverlayMask } from '@/components/menu/OverlayMask'
 import { animated, useSpring } from '@react-spring/web'
 import { cn } from 'cn'
 import s from './PopUp.module.scss'
+import React from 'react'
 
 interface Props {
   className?: string
@@ -10,13 +11,8 @@ interface Props {
   children?: React.ReactNode
 }
 
-export const PopUp: React.FC<Props> = ({
-  className,
-  visible,
-  onClickMask,
-  children,
-}) => {
-  const menuStyle = useSpring({
+export const PopUp: React.FC<Props> = ({ className, visible, onClickMask, children }) => {
+  const popupContentStyle = useSpring({
     transform: visible ? 'translateY(0%)' : 'translateY(100%)',
     opacity: visible ? 1 : 0,
     config: {
@@ -33,7 +29,7 @@ export const PopUp: React.FC<Props> = ({
 
       {/* 内容 */}
       <animated.div
-        style={menuStyle}
+        style={popupContentStyle}
         className={cn(
           'popup-content',
           s.popupContent,
