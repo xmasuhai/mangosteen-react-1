@@ -11,6 +11,7 @@ import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
 import { usePopup } from '@/hooks/usePopup.tsx'
 import { InLoading } from '@/components/InLoading.tsx'
+import { cn } from 'cn'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -21,7 +22,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 14:09:26
+ * @LastEditTime: 2026-12-15 16:04:49
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -61,7 +62,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   }
 
   const { popup, showPopup, hidePopup } = usePopup({
-    children: <InLoading />,
+    children: <InLoading className={cn('size-[2em]')} />,
     position: 'center',
   })
   const requestValidationCode = () => {

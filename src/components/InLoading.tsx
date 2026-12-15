@@ -1,6 +1,7 @@
 import { SvgIcon } from '@/components/SvgIcon'
 import { cn } from 'cn'
 import React from 'react'
+// import styled from 'styled-components'
 
 interface Props {
   className?: string
@@ -37,3 +38,18 @@ export const InLoading: React.FC<Props> = ({
     </div>
   )
 }
+
+/*
+// 使用 unocss animate-spin 代替
+export const Spin = styled(SvgIcon)`
+  animation: spin 1s linear infinite;
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+`
+*/
