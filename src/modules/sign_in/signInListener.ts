@@ -1,12 +1,8 @@
-import type { HintPayload } from '@/hooks/useGlobalHintsBus'
-import SwAl from 'sweetalert2'
 import type { SweetAlertOptions } from 'sweetalert2'
-import withReactContent from 'sweetalert2-react-content'
-
-export const Notify = withReactContent(SwAl)
+import { type GenNotifier, genNotifier } from '@/lib/helpers/genNotifier.ts'
 
 const notifyOptions: SweetAlertOptions = {
-  icon: 'warning',
+  icon: 'info',
   position: 'top',
   text: '请求登录',
   toast: true,
@@ -20,15 +16,7 @@ const notifyOptions: SweetAlertOptions = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 21:13:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 22:03:09
+ * @LastEditTime: 2026-12-15 22:55:13
  * @FilePath: src/modules/sign_in/signInListener.ts
  */
-export const signInListener = async (hint?: HintPayload) => {
-  if (typeof hint === 'string') {
-    await Notify.fire({ ...notifyOptions, text: hint })
-  } else if (hint && typeof hint === 'object') {
-    await Notify.fire({ ...notifyOptions, ...hint, icon: hint.type, text: hint.message })
-  } else {
-    await Notify.fire({ ...notifyOptions })
-  }
-}
+export const signInListener: GenNotifier = genNotifier(notifyOptions)
