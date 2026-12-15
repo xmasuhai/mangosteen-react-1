@@ -1,4 +1,4 @@
-import { HTMLAttributes } from 'react'
+import { type ClassAttributes, HTMLAttributes, type SVGAttributes } from 'react'
 import type { AttributifyAttributes } from '@unocss/preset-attributify'
 
 declare module 'react' {
@@ -16,6 +16,11 @@ declare module 'react' {
     'focus:shadow'?: boolean
     // 或者直接使用通配符或特殊定义
     [key: string]: unknown
+  }
+
+  interface CSSProperties {
+    // 允许任意以 -- 开头的 CSS 变量 --date-item-height
+    [key: `--${string}`]: string | number | undefined
   }
 
   interface SVGProps<T> extends SVGAttributes<T>, ClassAttributes<T> {

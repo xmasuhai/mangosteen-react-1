@@ -56,9 +56,11 @@ interface ViteTypeOptions {
   strictImportMetaEnv: unknown
 }
 
+// 在此添加新的变量前缀，确保识别 import.meta.env.Xxx 类型
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string
   readonly VITE_PROXY_TARGET: string
+  readonly VITE_API_PRIFFIX: string
   // 更多环境变量...
 }
 

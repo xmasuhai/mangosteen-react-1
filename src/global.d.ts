@@ -66,10 +66,3 @@ export interface ResponseData<T> {
   code: number
   data: T
 }
-
-export declare module 'react' {
-  interface CSSProperties {
-    // 允许任意以 -- 开头的 CSS 变量 --date-item-height
-    [key: `--${string}`]: string | number | undefined
-  }
-}
