@@ -1,6 +1,6 @@
 import axios, { type AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
-import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
+import { type HintPayload, useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 
 const { throttledEmit } = useGlobalHintsBus()
 
@@ -35,10 +35,12 @@ axiosInstance.interceptors.response.use(
     return response
   },
   async (error) => {
+    if (!error.response) {
+      throw error
+    }
     const axiosError = error as AxiosError<unknown>
-    const errorHandler = () => throttledEmit('error_hint')
+    const errorHandler = (hint?: HintPayload) => throttledEmit('error_hint', hint)
     await responseErrorHandler({ error: axiosError, errorHandler })
-    // throw error
     return Promise.reject(error)
   }
 )
