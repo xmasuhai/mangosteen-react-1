@@ -1,15 +1,14 @@
 import { type SignInFormData, useSignInStore } from '@/stores/useSignInStore.ts'
 import type { FormErrorsType, FormRules } from '@/lib/validator/formValidateTypes.ts'
 import { hasError } from '@/lib/validator/formValidateTools.ts'
-import { request } from '@/lib/request/request.ts'
+import { useRequest } from '@/lib/request/request.ts'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
 import { useNavigate } from 'react-router-dom'
-import { type SubmitEventHandler, useContext } from 'react'
+import { type SubmitEventHandler } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { signInListener } from '@/modules/sign_in/signInListener.ts'
-import { LoadingContext } from '@/components/context/LoadingContext.ts'
 
 type SignInOperators = {
   signInRules: FormRules<SignInFormData>
@@ -20,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 17:05:13
+ * @LastEditTime: 2026-12-15 17:50:07
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -59,7 +58,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     clearError('code')
   }
 
-  const { showPopup, hidePopup } = useContext(LoadingContext)
+  const { post } = useRequest({ ifShowLoading: true })
   const requestValidationCode = () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)
@@ -67,14 +66,9 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
       // promise 错误必须抛出；否则 return undefined 会被认为是成功
       throw new Error('表单出错')
     }
-    showPopup()
-    return request
-      .post('/validation_codes', {
-        email: lastData.email,
-      })
-      .finally(() => {
-        hidePopup()
-      })
+    return post('/validation_codes', {
+      email: lastData.email,
+    })
   }
 
   const onSubmitError = async (error: AxiosError<{ errors: FormErrorsType<typeof lastData> }>) => {
@@ -99,9 +93,7 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     const freshError = useSignInStore.getState().error
     const freshData = useSignInStore.getState().data
     if (!hasError(freshError)) {
-      const response = await request
-        .post<{ jwt: string }>('/session', freshData)
-        .catch(onSubmitError)
+      const response = await post<{ jwt: string }>('/session', freshData).catch(onSubmitError)
       if (!response.data.jwt) {
         throttledEmit('error_jwt_hint')
         return
