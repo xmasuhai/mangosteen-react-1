@@ -7,7 +7,6 @@ import { useTitle } from '@/hooks/useTitle'
 import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
 import React from 'react'
-import type { AxiosError } from 'axios'
 import { BarButton } from '@/components/ui/BarButton.tsx'
 
 interface Props {
@@ -20,28 +19,19 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 22:34:50
+ * @LastEditTime: 2026-12-16 00:09:12
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
-  const { get } = useRequest()
+  const { get } = useRequest({ ifShowLoading: true, ifHandleError: true })
   const nav = useNavigate()
-
-  const onHttpError = async (error: AxiosError) => {
-    if (error.response && error.response.status === 401) {
-      await nav('/sign_in')
-    }
-    throw error
-  }
 
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(
     '/me',
     async (path) => {
-      const response = await get<Resource<User>>(
-        path /* { params: { unauthorized: true } } */
-      ).catch(onHttpError)
+      const response = await get<Resource<User>>(path, { params: { unauthorized: true } })
       return response?.data?.resource
     }
   )
