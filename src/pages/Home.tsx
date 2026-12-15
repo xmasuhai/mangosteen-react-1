@@ -1,7 +1,7 @@
 import pig from '@/assets/icons/pig.svg'
 import { cn } from 'cn'
 import useSWR from 'swr'
-import { request } from '@/lib/request/request'
+import { useRequest } from '@/lib/request/request'
 import type { Item, Resource, Resources, User } from '@/global'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useTitle } from '@/hooks/useTitle'
@@ -17,6 +17,7 @@ interface Props {
 export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
+  const { get } = useRequest()
   const nav = useNavigate()
 
   const onHttpError = async (error: AxiosError) => {
@@ -29,9 +30,9 @@ export const Home: React.FC<Props> = ({ title }) => {
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(
     '/me',
     async (path) => {
-      const response = await request
-        .get<Resource<User>>(path, { params: { unauthorized: true } })
-        .catch(onHttpError)
+      const response = await get<Resource<User>>(
+        path /* { params: { unauthorized: true } } */
+      ).catch(onHttpError)
 
       return response?.data?.resource
     }
@@ -39,7 +40,7 @@ export const Home: React.FC<Props> = ({ title }) => {
 
   // 为两个页面的请求设置不同的 Key 查询参数&scene=verify-不与跳转后页面相同请求互相干扰
   const getItemKey = (meData: unknown) => (meData ? '/items?page=1&scene=verify' : null)
-  const itemFetch = async (path: string) => (await request.get<Resources<Item>>(path))?.data
+  const itemFetch = async (path: string) => (await get<Resources<Item>>(path))?.data
   const {
     data: itemsData,
     /* error: itemsError, */ isLoading: isLoadingItems,
@@ -49,7 +50,7 @@ export const Home: React.FC<Props> = ({ title }) => {
   if (isLoadingMe || isLoadingItems) {
     return (
       <main h-screen flex flex-col justify-center items-center>
-        <InLoading className="h-screen size-[5em]" message="正在加载，请稍等..." />
+        <InLoading className="size-[5em] h-screen" message="正在加载，请稍等..." />
       </main>
     )
   }

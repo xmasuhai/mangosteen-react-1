@@ -1,5 +1,5 @@
 import type { Item, Resources } from '@/global'
-import { request } from '@/lib/request/request'
+import { useRequest } from '@/lib/request/request'
 import { cn } from 'cn'
 import styled from 'styled-components'
 import useSWRInfinite from 'swr/infinite'
@@ -23,6 +23,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
   console.log('%c 4 --> endDate: ', 'color:#f00;', endDate)
   console.log('_______________________ItemsList')
 
+  const { get } = useRequest()
   // SWR key
   const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
     if (prev) {
@@ -34,7 +35,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
     }
     return `/items?page=${pageIndex + 1}`
   }
-  const fetcher = async (path: string) => (await request.get<ResourcesData>(path))?.data
+  const fetcher = async (path: string) => (await get<ResourcesData>(path))?.data
   const {
     data: resourcesData,
     size,
