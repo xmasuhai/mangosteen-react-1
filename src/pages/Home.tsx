@@ -19,13 +19,13 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 00:09:12
+ * @LastEditTime: 2026-12-16 00:24:36
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
-  const { get } = useRequest({ ifShowLoading: true, ifHandleError: true })
+  const { get } = useRequest({ ifShowLoading: false, ifHandleError: true })
   const nav = useNavigate()
 
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(

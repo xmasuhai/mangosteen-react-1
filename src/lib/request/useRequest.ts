@@ -20,7 +20,7 @@ const { throttledEmit } = useGlobalHintsBus()
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 00:13:53
+ * @LastEditTime: 2026-12-16 00:35:15
  * @FilePath: src/lib/request/useRequest.ts
  */
 export const useRequest = (requestOptions?: RequestOptions) => {
@@ -37,15 +37,15 @@ export const useRequest = (requestOptions?: RequestOptions) => {
       throw error
     }
     const { status } = error.response
-    const handlerMap: Record<number, void | (() => void)> = {
+    const handlerMap: Record<number | string, void | (() => void)> = {
       // 统一处理未登录跳转登录页面逻辑
-      401: void nav('/sign_in'),
+      401: () => void nav('/sign_in'),
       402: () => void 0,
       403: () => void 0,
       429: () => void 0,
-      NaN: throttledEmit('error_hint'),
+      unknown: () => throttledEmit('error_hint'),
     }
-    ;(handlerMap[status] || handlerMap[NaN])?.()
+    ;(handlerMap[status] ?? handlerMap['unknown'])?.()
     throw error
   }
 
