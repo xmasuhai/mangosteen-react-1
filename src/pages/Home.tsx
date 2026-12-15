@@ -1,5 +1,4 @@
 import pig from '@/assets/icons/pig.svg'
-import { cn } from 'cn'
 import useSWR from 'swr'
 import { useRequest } from '@/lib/request/useRequest.ts'
 import type { Item, Resource, Resources, User } from '@/global'
@@ -9,11 +8,21 @@ import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
 import React from 'react'
 import type { AxiosError } from 'axios'
+import { BarButton } from '@/components/ui/BarButton.tsx'
 
 interface Props {
   title?: string
 }
 
+/**
+ * @Description: 首页
+ * @Description: 会预检是否已有账目，则跳转到账目列表页
+ * @Author: xmasuhai
+ * @Date: 2026-11-11 16:38:25
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-15 22:34:50
+ * @FilePath: src/pages/Home.tsx
+ */
 export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
@@ -33,7 +42,6 @@ export const Home: React.FC<Props> = ({ title }) => {
       const response = await get<Resource<User>>(
         path /* { params: { unauthorized: true } } */
       ).catch(onHttpError)
-
       return response?.data?.resource
     }
   )
@@ -42,9 +50,9 @@ export const Home: React.FC<Props> = ({ title }) => {
   const getItemKey = (meData: unknown) => (meData ? '/items?page=1&scene=verify' : null)
   const itemFetch = async (path: string) => (await get<Resources<Item>>(path))?.data
   const {
+    /* error: itemsError, */
     data: itemsData,
-    /* error: itemsError, */ isLoading: isLoadingItems,
-    // mutate,
+    isLoading: isLoadingItems,
   } = useSWR(getItemKey(meData), itemFetch)
 
   if (isLoadingMe || isLoadingItems) {
@@ -59,6 +67,10 @@ export const Home: React.FC<Props> = ({ title }) => {
     return <Navigate to="/items" />
   }
 
+  const startAccount = () => {
+    void nav('/items/create')
+  }
+
   return (
     <main flex flex-col justify-center items-center>
       <div flex justify-center items-center>
@@ -66,7 +78,7 @@ export const Home: React.FC<Props> = ({ title }) => {
       </div>
 
       <div px-16px self-stretch>
-        <button className={cn('primary-btn')}>开始记账</button>
+        <BarButton text="开始记账" onClick={startAccount} />
       </div>
 
       <AddItemFloatButton />
