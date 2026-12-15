@@ -3,11 +3,12 @@ import { cn } from 'cn'
 import useSWR from 'swr'
 import { request } from '@/lib/request/request'
 import type { Item, Resource, Resources, User } from '@/global'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useTitle } from '@/hooks/useTitle'
 import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
 import React from 'react'
+import type { AxiosError } from 'axios'
 
 interface Props {
   title?: string
@@ -16,14 +17,24 @@ interface Props {
 export const Home: React.FC<Props> = ({ title }) => {
   useTitle(title ?? '记账首页')
 
+  const nav = useNavigate()
+
+  const onHttpError = async (error: AxiosError) => {
+    if (error.response && error.response.status === 401) {
+      await nav('/sign_in')
+    }
+    throw error
+  }
+
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(
     '/me',
-    async (path) =>
-      (
-        await request.get<Resource<User>>(path, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('jwt')}` },
-        })
-      )?.data?.resource
+    async (path) => {
+      const response = await request
+        .get<Resource<User>>(path, { params: { unauthorized: true } })
+        .catch(onHttpError)
+
+      return response?.data?.resource
+    }
   )
 
   // 为两个页面的请求设置不同的 Key 查询参数&scene=verify-不与跳转后页面相同请求互相干扰
