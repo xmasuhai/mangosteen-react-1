@@ -21,7 +21,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-15 13:36:40
+ * @LastEditTime: 2026-12-15 14:09:26
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -60,7 +60,10 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     clearError('code')
   }
 
-  const { popup, showPopup, hidePopup } = usePopup(<InLoading />, false)
+  const { popup, showPopup, hidePopup } = usePopup({
+    children: <InLoading />,
+    position: 'center',
+  })
   const requestValidationCode = () => {
     /* 验证邮箱格式是否正确 */
     revalidateFormItems<SignInFormData>({ email: lastData.email }, signInRules, lastError)

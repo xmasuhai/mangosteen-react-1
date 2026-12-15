@@ -6,13 +6,20 @@ import React from 'react'
 
 interface Props {
   className?: string
+  position?: 'bottom' | 'center'
   visible: boolean
   onClickMask?: () => void
   children?: React.ReactNode
 }
 
-export const PopUp: React.FC<Props> = ({ className, visible, onClickMask, children }) => {
-  const popupContentStyle = useSpring({
+export const PopUp: React.FC<Props> = ({
+  className,
+  position = 'bottom',
+  visible,
+  onClickMask,
+  children,
+}) => {
+  const popupContentWrapperStyle = useSpring({
     transform: visible ? 'translateY(0%)' : 'translateY(100%)',
     opacity: visible ? 1 : 0,
     config: {
@@ -29,7 +36,7 @@ export const PopUp: React.FC<Props> = ({ className, visible, onClickMask, childr
 
       {/* 内容 */}
       <animated.div
-        style={popupContentStyle}
+        style={popupContentWrapperStyle}
         className={cn(
           'popup-content',
           s.popupContent,

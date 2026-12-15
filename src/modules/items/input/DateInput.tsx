@@ -21,10 +21,12 @@ export const DateInput: React.FC<Props> = ({ className }) => {
     setConfirmed(true)
   }
 
-  const { portalPopup, togglePopup, hidePopup } = usePopup(
-    <DatePickerPopup value={new Date(currentDate)} onConfirm={onConfirm} onCancel={onCancel} />,
-    false
-  )
+  const { portalPopup, togglePopup, hidePopup } = usePopup({
+    children: (
+      <DatePickerPopup value={new Date(currentDate)} onConfirm={onConfirm} onCancel={onCancel} />
+    ),
+    position: 'bottom',
+  })
 
   const switchPopup = () => {
     setConfirmed(false)
