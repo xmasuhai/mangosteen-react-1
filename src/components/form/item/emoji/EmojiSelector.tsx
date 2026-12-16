@@ -14,9 +14,9 @@ interface Props {
  * @Description: 颜文字选择器
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-11-11 18:02:00
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-11 18:02:00
- * @FilePath: src/modules/tags/emoji
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-16 21:42:11
+ * @FilePath: src/components/form/item/emoji/EmojiSelector.tsx
  */
 export const EmojiSelector: React.FC<Props> = ({ className, hasError, ...restProps }) => {
   const { mainTopic } = useEmojiStore()
