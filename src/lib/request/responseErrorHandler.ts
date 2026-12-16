@@ -18,7 +18,7 @@ type ErrorHandlerOptions = {
  * @Author: xmasuhai
  * @Date: 2026-12-09 22:17:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 12:32:03
+ * @LastEditTime: 2026-12-16 18:06:52
  * @FilePath: src/lib/request/responseErrorHandler.ts
  */
 export const responseErrorHandler = async ({
@@ -35,7 +35,7 @@ export const responseErrorHandler = async ({
       void errorHandler?.(axiosError)
     }
     // 直接使用后端返回提示文字，发布提示事件
-    if ([429, 401].includes(axiosError.response?.status as number)) {
+    if ([429, 401, 402].includes(axiosError.response?.status as number)) {
       const errorText = axiosError?.response?.data?.reason as string
       await (errorHandler as GenNotifier)?.({ type: 'error', message: errorText })
     }
