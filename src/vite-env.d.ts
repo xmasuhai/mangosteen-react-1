@@ -60,7 +60,7 @@ interface ViteTypeOptions {
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string
   readonly VITE_PROXY_TARGET: string
-  readonly VITE_API_PRIFFIX: string
+  readonly VITE_API_PRIFIX: string
   // 更多环境变量...
 }
 
