@@ -29,6 +29,16 @@ const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
   return `/items?page=${pageIndex + 1}`
 }
 
+/**
+ * @Description: 账目列表
+ * @Description: 第一次请求 '/items' 第一页；点击加载更多，请求后续页数据
+ * @Description: 如果第一页数据为空，会使用路由守卫 loader 跳转回首页 '/home'
+ * @Author: xmasuhai
+ * @Date: 2026-11-16 17:32:19
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-16 22:06:08
+ * @FilePath: src/modules/items/ItemsList.tsx
+ */
 export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
   console.log('ItemsList_______________________')
   console.log('%c 2 --> startDate: ', 'color:#0f0;', startDate)

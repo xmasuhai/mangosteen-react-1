@@ -1,6 +1,6 @@
 import type { JSONValue } from '@/global'
 import { axiosInstance } from '@/lib/request/axiosInstances'
-import { type AxiosError, type AxiosRequestConfig } from 'axios'
+import { type AxiosRequestConfig } from 'axios'
 import { useLoadingStore } from '@/stores/useLoadingStore.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
 import { errorResponseListener } from '@/lib/request/errorResponseListener.ts'
@@ -18,7 +18,7 @@ type RequestOptions = {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 21:37:40
+ * @LastEditTime: 2026-12-16 21:45:12
  * @FilePath: src/lib/request/useRequest.ts
  */
 export const useRequest = (requestOptions?: RequestOptions) => {
