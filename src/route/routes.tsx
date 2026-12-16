@@ -7,14 +7,39 @@ import { StatisticsPage } from '@/pages/StatisticsPage'
 import { TagCreatePage } from '@/pages/TagCreatePage'
 import { TagEditPage } from '@/pages/TagEditPage'
 import { welcomeRouter } from '@/route/welcomeRouter'
-import type { RouteObject } from 'react-router-dom'
+import { Navigate, type RouteObject } from 'react-router-dom'
+import { axiosInstance } from '@/lib/request/axiosInstances.ts'
+import type { Item, Resources } from '@/global'
+import type { AxiosError } from 'axios'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
   welcomeRouter,
   { path: '/home', element: <Home title="首页" /> },
   { path: '/sign_in', element: <SignInPage /> },
-  { path: '/items', element: <ItemsPage /> },
+  {
+    path: '/items',
+    element: <ItemsPage />,
+    errorElement: <Navigate to="/home" />,
+    loader: async () => {
+      const onError = (error: AxiosError) => {
+        if (error.response?.status === 401) {
+          throw new Error('请先登录')
+        }
+        throw error
+      }
+      const response = await axiosInstance
+        .get<Resources<Item>>('/items?page=1&no_data=true')
+        .catch(onError)
+      // 如果有数据，就渲染 element，如果没有数据，就跳转页面到 '/home'
+      if (response.data.resources.length > 0) {
+        // 返回任意代表成功处理promise
+        return response.data
+      } else {
+        throw new Error('无数据')
+      }
+    },
+  },
   { path: '/items/create', element: <ItemCreatePage /> },
   { path: '/tags/create', element: <TagCreatePage /> },
   { path: '/tags/edit/:id', element: <TagEditPage /> },

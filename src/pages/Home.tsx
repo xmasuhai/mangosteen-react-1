@@ -19,7 +19,7 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 00:24:36
+ * @LastEditTime: 2026-12-16 17:54:01
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
@@ -31,14 +31,19 @@ export const Home: React.FC<Props> = ({ title }) => {
   const { data: meData, /* error: meError, */ isLoading: isLoadingMe } = useSWR(
     '/me',
     async (path) => {
-      const response = await get<Resource<User>>(path, { params: { unauthorized: true } })
+      const response = await get<Resource<User>>(path /* , { params: { unauthorized: true } } */)
       return response?.data?.resource
     }
   )
 
-  // 为两个页面的请求设置不同的 Key 查询参数&scene=verify-不与跳转后页面相同请求互相干扰
-  const getItemKey = (meData: unknown) => (meData ? '/items?page=1&scene=verify' : null)
-  const itemFetch = async (path: string) => (await get<Resources<Item>>(path))?.data
+  // 为两个页面的请求设置不同的 key 查询参数&scene=verify：防止请求缓存与跳转后页面相同请求互相干扰
+  const getItemKey = (meData: unknown) => (meData ? '/items' : null)
+  const itemFetch = async (path: string) =>
+    (
+      await get<Resources<Item>>(path, {
+        params: { scene: 'verify', no_data: true, unauthorized: true },
+      })
+    )?.data
   const {
     /* error: itemsError, */
     data: itemsData,
