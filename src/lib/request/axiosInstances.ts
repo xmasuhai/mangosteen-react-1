@@ -5,7 +5,7 @@ import { type HintPayload, useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.t
 const { throttledEmit } = useGlobalHintsBus()
 
 // 静态配置项直接用 defaults 配置
-axios.defaults.baseURL = import.meta.env.VITE_API_PRIFIX
+axios.defaults.baseURL = import.meta.env.VITE_API_PREFIX
 axios.defaults.headers.post['Content-Type'] = 'application/json'
 axios.defaults.timeout = 2500
 // 不可写到默认配置中 axios.defaults.headers.common.Authorization = AUTH_TOKEN
