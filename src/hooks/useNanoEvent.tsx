@@ -6,7 +6,7 @@ import {
 import { useEffect } from 'react'
 
 /**
- * 挂载。卸载全局提示事件
+ * 注册（挂载）、载全局提示事件
  */
 export const useNanoEvent = <K extends keyof GlobalHintsEvents = 'hint'>(
   event: K,

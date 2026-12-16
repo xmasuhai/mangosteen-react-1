@@ -23,8 +23,8 @@ export const emitter = createNanoEvents<GlobalHintsEvents>()
 
 /**
  * 创建总线单例
- * 导出两个接口，可直接解构获取
- * 1. on: 监听总线事件，返回一个取消监听函数
+ * 导出两个接口，可直接解构获取 const { on, emit } = useGlobalHintsBus()
+ * 1. on: 监听总线事件，返回一个取消监听函数 Unsubscribe
  * 2. emit: 触发总线事件
  * 配合使用 sweetalert2 提示框，payload 传参类型参考 SweetAlertOptions
  */
