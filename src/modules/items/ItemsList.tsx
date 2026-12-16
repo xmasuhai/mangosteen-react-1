@@ -17,6 +17,18 @@ const Div = styled.div`
   text-align: center;
 `
 
+// SWR key
+const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
+  if (prev) {
+    const sentCount = (prev.pager.page - 1) * prev.pager.per_page + prev.resources.length
+    const count = prev.pager.count
+    if (sentCount >= count) {
+      return null
+    }
+  }
+  return `/items?page=${pageIndex + 1}`
+}
+
 export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
   console.log('ItemsList_______________________')
   console.log('%c 2 --> startDate: ', 'color:#0f0;', startDate)
@@ -24,17 +36,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
   console.log('_______________________ItemsList')
 
   const { get } = useRequest()
-  // SWR key
-  const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
-    if (prev) {
-      const sentCount = (prev.pager.page - 1) * prev.pager.per_page + prev.resources.length
-      const count = prev.pager.count
-      if (sentCount >= count) {
-        return null
-      }
-    }
-    return `/items?page=${pageIndex + 1}`
-  }
+
   const fetcher = async (path: string) => (await get<ResourcesData>(path))?.data
   const {
     data: resourcesData,

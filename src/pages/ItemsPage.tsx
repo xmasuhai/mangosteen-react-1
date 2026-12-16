@@ -8,8 +8,16 @@ import { ItemsList } from '@/modules/items/ItemsList'
 import { ItemsSummary } from '@/modules/items/ItemsSummary'
 import { useMenuStore } from '@/stores/useMenuStore'
 import { cn } from 'cn'
-import { useState } from 'react'
+import React, { useState } from 'react'
 
+/**
+ * @Description: 账目列表页
+ * @Author: xmasuhai
+ * @Date: 2026-11-21 16:46:45
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-16 16:07:43
+ * @FilePath: src/pages/ItemsPage.tsx
+ */
 export const ItemsPage: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<DateTabRangeStr>('thisMonth')
   const { visible, setVisible } = useMenuStore()
