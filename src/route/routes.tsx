@@ -7,10 +7,12 @@ import { StatisticsPage } from '@/pages/StatisticsPage'
 import { TagCreatePage } from '@/pages/TagCreatePage'
 import { TagEditPage } from '@/pages/TagEditPage'
 import { welcomeRouter } from '@/route/welcomeRouter'
-import { Navigate, type RouteObject } from 'react-router-dom'
+import { type RouteObject } from 'react-router-dom'
 import { axiosInstance } from '@/lib/request/axiosInstances.ts'
 import type { Item, Resources } from '@/global'
 import type { AxiosError } from 'axios'
+import { handleApiError } from '@/lib/request/errorHandlers.ts'
+import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -20,17 +22,13 @@ export const routes: RouteObject[] = [
   {
     path: '/items',
     element: <ItemsPage />,
-    errorElement: <Navigate to="/home" />,
+    errorElement: <ItemsPageError />,
     loader: async () => {
-      const onError = (error: AxiosError) => {
-        if (error.response?.status === 401) {
-          throw new Error('请先登录')
-        }
-        throw error
-      }
+      const onError = (error: AxiosError) => handleApiError({ error, redirect: 'sign_in' })
       const response = await axiosInstance
         .get<Resources<Item>>('/items?page=1&no_data=true')
         .catch(onError)
+
       // 如果有数据，就渲染 element，如果没有数据，就跳转页面到 '/home'
       if (response.data.resources.length > 0) {
         // 返回任意代表成功处理promise

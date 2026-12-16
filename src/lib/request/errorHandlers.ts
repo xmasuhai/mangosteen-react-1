@@ -17,7 +17,7 @@ const { throttledEmit } = useGlobalHintsBus()
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 21:36:56
+ * @LastEditTime: 2026-12-16 23:13:57
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 export const handleApiError = ({
@@ -28,8 +28,13 @@ export const handleApiError = ({
 }: HandleApiErrorParams) => {
   if (!error?.response || !redirect || !ifHandleError) throw error
   const { status } = error.response
+  const unauthorizedHandler = async () => {
+    navigate ? await navigate?.(redirect) : (window.location.href = redirect)
+    throw new Error('未登录')
+  }
+
   const errorHandlerMap: Record<number | string, void | (() => void)> = {
-    401: () => navigate?.(redirect) ?? (window.location.href = redirect),
+    401: () => unauthorizedHandler(),
     402: () => throttledEmit('error_hint', { text: '请付费' }),
     403: () => {},
     404: () => {},
@@ -45,7 +50,7 @@ export const handleApiError = ({
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 21:36:56
+ * @LastEditTime: 2026-12-16 23:13:57
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 
