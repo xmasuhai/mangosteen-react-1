@@ -26,7 +26,13 @@ const signInRules: FormRules<SignInFormData> = [
 ] as const
 
 /**
- * 登录页面
+ * @Description: 登录页面
+ * @Description: 登录成功跳转首页
+ * @Author: xmasuhai
+ * @Date: 2026-12-07 12:38:36
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-16 21:55:41
+ * @FilePath: src/pages/SignInPage.tsx
  */
 export const SignInPage: React.FC<Props> = ({ className }) => {
   const Icon = <SvgIcon name="back-arrow" className="size-[24px]" />

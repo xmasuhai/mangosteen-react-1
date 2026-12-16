@@ -15,11 +15,11 @@ interface Props {
 
 /**
  * @Description: 首页
- * @Description: 会预检是否已有账目，则跳转到账目列表页
+ * @Description: 会发请求 '/me' 预检是否已登录；请求 '/items' 预检是否已有账目，有则跳转到账目列表页
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 17:54:01
+ * @LastEditTime: 2026-12-16 22:00:53
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
