@@ -1,23 +1,11 @@
 import { throttledFn } from '@/lib/helpers/throttledFn'
 import { createNanoEvents } from 'nanoevents'
-import type { SweetAlertOptions } from 'sweetalert2'
-
-type HintType = 'warning' | 'error' | 'success' | 'info' | 'question'
-type HintPosition =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'center'
-  | 'center-start'
-  | 'center-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
+import type { SweetAlertIcon, SweetAlertOptions, SweetAlertPosition } from 'sweetalert2'
 
 export type HintParams = {
-  type: HintType
+  type: SweetAlertIcon
   message: string
-  position: HintPosition
+  position: SweetAlertPosition
 } & SweetAlertOptions
 
 export type HintPayload = undefined | string | Partial<HintParams>
