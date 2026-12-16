@@ -66,3 +66,7 @@ export interface ResponseData<T> {
   code: number
   data: T
 }
+
+export interface ErrorResponseReason {
+  reason: string
+}
