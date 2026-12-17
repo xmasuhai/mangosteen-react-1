@@ -18,22 +18,24 @@ const { throttledEmit } = useGlobalHintsBus()
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 10:38:57
+ * @LastEditTime: 2026-12-17 23:04:12
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 export const handleApiError = ({
   error,
   navigate,
-  redirect = '/sign_in',
+  redirect = '',
   ifHandleError = true,
 }: HandleApiErrorParams) => {
   if (!error?.response || !redirect || !ifHandleError) throw error
   const { status } = error.response
-  const unauthorizedHandler = async () => {
-    navigate ? await navigate?.(redirect) : (window.location.href = redirect)
+  // 不可为 async 函数
+  const unauthorizedHandler = () => {
+    navigate ? void navigate?.(redirect) : (window.location.href = redirect)
     throw new ErrorUnauthorized('未登录')
   }
 
+  // 映射的回调函数不可为 async 函数；否则会不等映射逻辑执行完，直接执行最后的 throw error 抛出白板错误
   const errorHandlerMap: Record<number | string, void | (() => void)> = {
     401: () => unauthorizedHandler(),
     402: () => throttledEmit('error_hint', { text: '请付费' }),
@@ -43,7 +45,6 @@ export const handleApiError = ({
     unknown: () => throttledEmit('error_hint'),
   }
   ;(errorHandlerMap[status] ?? errorHandlerMap['unknown'])?.()
-
   throw error
 }
 
@@ -52,7 +53,7 @@ export const handleApiError = ({
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 10:38:57
+ * @LastEditTime: 2026-12-17 23:04:12
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 
