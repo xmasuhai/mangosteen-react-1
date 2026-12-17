@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import type { AxiosError } from 'axios'
+import { ErrorUnauthorized } from '@/lib/request/RequestErrors.ts'
 
 type Navigator = ReturnType<typeof useNavigate>
 type HandleApiErrorParams = {
@@ -17,7 +18,7 @@ const { throttledEmit } = useGlobalHintsBus()
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 23:13:57
+ * @LastEditTime: 2026-12-17 10:38:57
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 export const handleApiError = ({
@@ -30,7 +31,7 @@ export const handleApiError = ({
   const { status } = error.response
   const unauthorizedHandler = async () => {
     navigate ? await navigate?.(redirect) : (window.location.href = redirect)
-    throw new Error('未登录')
+    throw new ErrorUnauthorized('未登录')
   }
 
   const errorHandlerMap: Record<number | string, void | (() => void)> = {
@@ -42,6 +43,7 @@ export const handleApiError = ({
     unknown: () => throttledEmit('error_hint'),
   }
   ;(errorHandlerMap[status] ?? errorHandlerMap['unknown'])?.()
+
   throw error
 }
 
@@ -50,7 +52,7 @@ export const handleApiError = ({
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 23:13:57
+ * @LastEditTime: 2026-12-17 10:38:57
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 

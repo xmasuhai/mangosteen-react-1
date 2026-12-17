@@ -13,6 +13,7 @@ import type { Item, Resources } from '@/global'
 import type { AxiosError } from 'axios'
 import { handleApiError } from '@/lib/request/errorHandlers.ts'
 import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
+import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -26,7 +27,7 @@ export const routes: RouteObject[] = [
     loader: async () => {
       const onError = (error: AxiosError) => handleApiError({ error, redirect: 'sign_in' })
       const response = await axiosInstance
-        .get<Resources<Item>>('/items?page=1&no_data=true')
+        .get<Resources<Item>>('/items?page=1&no_data=true&_from_loader=true')
         .catch(onError)
 
       // 如果有数据，就渲染 element，如果没有数据，就跳转页面到 '/home'
@@ -34,7 +35,7 @@ export const routes: RouteObject[] = [
         // 返回任意代表成功处理promise
         return response.data
       } else {
-        throw new Error('无数据')
+        throw new ErrorEmptyData('无数据')
       }
     },
   },
