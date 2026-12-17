@@ -36,7 +36,7 @@ const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 22:06:08
+ * @LastEditTime: 2026-12-17 16:49:47
  * @FilePath: src/modules/items/ItemsList.tsx
  */
 export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
@@ -47,7 +47,12 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
 
   const { get } = useRequest()
 
-  const fetcher = async (path: string) => (await get<ResourcesData>(path))?.data
+  const fetcher = async (path: string) =>
+    (
+      await get<ResourcesData>(path, {
+        params: { scene: 'verify', no_data: true, unauthorized: true },
+      })
+    )?.data
   const {
     data: resourcesData,
     size,
@@ -87,7 +92,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
       <ol
         className={cn(
           'accounts',
-          'flex flex-col overflow-auto scrollbar-hide children:(basis-[78px] shrink-0)',
+          'scrollbar-hide children:(basis-[78px] shrink-0) flex flex-col overflow-auto',
           '[&>li]:[--sibling-idx:calc(1*sibling-index())]',
           '[&>li>div:first-child]:bg-[oklch(70%_0.15_calc(var(--sibling-idx)*70))]'
         )}>
@@ -97,20 +102,20 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
               key={`${dataIndex}-${item.id}`}
               className={cn(
                 'account-item',
-                'flex justify-between items-start py-[12px] px-[1em] ',
+                'flex items-start justify-between px-[1em] py-[12px]',
                 'b-b-[1px] b-t-[1px] b-t-[transparent] b-b-[var(--button-border-color)]'
               )}>
-              <div className="sign grow-0 shrink-0 size-[48px] rounded-[50%] flex justify-center items-center my-0 mx-.5em">
+              <div className="sign mx-.5em my-0 flex size-[48px] shrink-0 grow-0 items-center justify-center rounded-[50%]">
                 <span text-24px>😀</span>
               </div>
 
-              <div className="mx-.25em grow-1 shrink-1">
+              <div className="mx-.25em shrink-1 grow-1">
                 <div className="flex justify-between">
                   <span className="text-[var(--list-tag-text)]">{item.note}</span>
                   <span className="text-[var(--list-amount-text)]">¥&nbsp;{item.amount / 100}</span>
                 </div>
 
-                <div className="text-[var(--list-time-text)] mt-.25em">2027-01-01 12:00:00</div>
+                <div className="mt-.25em text-[var(--list-time-text)]">2027-01-01 12:00:00</div>
               </div>
             </li>
           ))

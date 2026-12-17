@@ -30,7 +30,7 @@ export const routes: RouteObject[] = [
       return preload('/items', async (path) => {
         const response = await axiosInstance
           .get<Resources<Item>>(path, {
-            params: { page: 1, _from_loader: true, no_data: true },
+            params: { page: 1, _from_loader: true, no_data: true, unauthorized: true },
           })
           .catch(onError)
         // 如果有数据，就渲染 element，如果没有数据，就跳转页面到 '/home'
