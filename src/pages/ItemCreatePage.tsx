@@ -6,7 +6,8 @@ import type { TabKind } from '@/global'
 import { InputPad } from '@/modules/items/input/InputPad'
 import { IconTags } from '@/modules/tags/IconTags'
 import { cn } from 'cn'
-import { useState } from 'react'
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 interface Props {
   className?: string
@@ -27,7 +28,11 @@ const tabItems: Readonly<Array<TabItem>> = [
 ] as const
 
 export const ItemCreatePage: React.FC<Props> = ({ className }) => {
-  const Icon = <SvgIcon name="back-arrow" className="flip-360 size-[24px]" />
+  const nav = useNavigate()
+  const goBack = () => {
+    void nav(-1)
+  }
+  const Icon = <SvgIcon name="back-arrow" onClick={goBack} className="flip-360 size-[24px]" />
   const [selectedKey, setSelectedKey] = useState<TabKind>('expenses')
   return (
     <div className={cn('container w-screen h-screen relative flex flex-col', className)}>
