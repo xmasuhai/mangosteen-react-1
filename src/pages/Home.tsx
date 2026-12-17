@@ -19,7 +19,7 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 15:30:17
+ * @LastEditTime: 2026-12-17 16:32:36
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
@@ -41,7 +41,7 @@ export const Home: React.FC<Props> = ({ title }) => {
   const itemFetch = async (path: string) =>
     (
       await get<Resources<Item>>(path, {
-        params: { scene: 'verify' /* , no_data: true, unauthorized: true */ },
+        params: { scene: 'verify', no_data: true /*, unauthorized: true */ },
       })
     )?.data
   const {

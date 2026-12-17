@@ -12,7 +12,7 @@ interface Props {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-16 22:54:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 10:55:03
+ * @LastEditTime: 2026-12-17 16:40:47
  * @FilePath: src/pages/errors/ItemsPageError.tsx
  */
 export const ItemsPageError: React.FC<Props> = ({ className }) => {
@@ -20,7 +20,7 @@ export const ItemsPageError: React.FC<Props> = ({ className }) => {
   if (error instanceof ErrorUnauthorized) {
     return <Navigate to="/sign_in" />
   } else if (error instanceof ErrorEmptyData) {
-    return <Navigate to="/home" />
+    return <Navigate replace to="/home" />
   }
   return <div className={className}>出错了</div>
 }
