@@ -15,6 +15,7 @@ import { handleApiError } from '@/lib/request/errorHandlers.ts'
 import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
 import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 import { preload } from 'swr'
+import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -26,11 +27,16 @@ export const routes: RouteObject[] = [
     element: <ItemsPage />,
     errorElement: <ItemsPageError />,
     loader: async () => {
-      const onError = (error: AxiosError) => handleApiError({ error, redirect: 'sign_in' })
+      const pathname = document.location.pathname
+      const seachParamsStr = document.location.search
+      const encodedFrom = encodeURIComponent(`${pathname}${seachParamsStr}`)
+      const redirect = `/sign_in?from=${encodedFrom}`
+      const onError = (error: AxiosError) => handleApiError({ error, redirect })
+      // 预请求 '/items' 数据；根据响应结果，抛出错误，使用 errorElement 接受错误进一步处理
       return preload('/items', async (path) => {
         const response = await axiosInstance
           .get<Resources<Item>>(path, {
-            params: { page: 1, _from_loader: true, no_data: true, unauthorized: true },
+            params: { _from_loader: true, ...itemsGetApiSearchParams },
           })
           .catch(onError)
         // 如果有数据，就渲染 element，如果没有数据，就跳转页面到 '/home'

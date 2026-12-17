@@ -4,7 +4,7 @@ import { hasError } from '@/lib/validator/formValidateTools.ts'
 import { useRequest } from '@/lib/request/useRequest.ts'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/lib/request/responseErrorHandler.ts'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { type SubmitEventHandler } from 'react'
 import { useGlobalHintsBus } from '@/hooks/useGlobalHintsBus.ts'
 import { useNanoEvent } from '@/hooks/useNanoEvent.tsx'
@@ -19,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 16:39:54
+ * @LastEditTime: 2026-12-17 23:05:26
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -86,23 +86,28 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
   const { throttledEmit } = useGlobalHintsBus()
 
   const nav = useNavigate()
+  const [searchParams] = useSearchParams()
+
   const onSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault()
     revalidateFormItems<SignInFormData>(lastData, signInRules, lastError)
     // 注意过期的闭包 lastData、lastError 都是闭包，不能直接使用，需要用 useSignInStore.getState() 获取最新状态
     const freshError = useSignInStore.getState().error
     const freshData = useSignInStore.getState().data
-    if (!hasError(freshError)) {
-      const response = await post<{ jwt: string }>('/session', freshData).catch(onSubmitError)
-      if (!response.data.jwt) {
-        throttledEmit('error_jwt_hint')
-        return
-      }
-      window.localStorage.setItem('jwt', response.data.jwt)
-      throttledEmit('sign_in_hint')
-      // await nav('/home')
-      await nav('/items')
+    if (hasError(freshError)) {
+      return
     }
+    const response = await post<{ jwt: string }>('/session', freshData).catch(onSubmitError)
+    if (!response.data.jwt) {
+      throttledEmit('error_jwt_hint')
+      return
+    }
+    window.localStorage.setItem('jwt', response.data.jwt)
+    throttledEmit('sign_in_hint')
+    // 获取之前跳转回去的路由路径
+    const fromPathStr = searchParams.get('from') ?? '/items'
+    // 无需反转义 可 debugger 查看
+    await nav(fromPathStr)
   }
 
   return {
