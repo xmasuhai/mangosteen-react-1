@@ -19,7 +19,7 @@ type SignInOperators = {
  * @Author: xmasuhai
  * @Date: 2026-12-11 22:10:45
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 23:05:26
+ * @LastEditTime: 2026-12-18 13:32:40
  * @FilePath: src/modules/sign_in/useSignInOperators.tsx
  */
 export const useSignInOperators = ({ signInRules }: SignInOperators) => {
@@ -105,7 +105,8 @@ export const useSignInOperators = ({ signInRules }: SignInOperators) => {
     window.localStorage.setItem('jwt', response.data.jwt)
     throttledEmit('sign_in_hint')
     // 获取之前跳转回去的路由路径
-    const fromPathStr = searchParams.get('from') ?? '/items'
+    const fromPathStr =
+      searchParams.get('from') === '/sign_in' ? '/home' : (searchParams.get('from') ?? '/items')
     // 无需反转义 可 debugger 查看
     await nav(fromPathStr)
   }

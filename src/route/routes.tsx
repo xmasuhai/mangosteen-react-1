@@ -16,6 +16,7 @@ import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
 import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 import { preload } from 'swr'
 import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
+import { cleanSearch } from '@/lib/helpers/cleanSearch.ts'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -27,11 +28,15 @@ export const routes: RouteObject[] = [
     element: <ItemsPage />,
     errorElement: <ItemsPageError />,
     loader: async () => {
-      const pathname = document.location.pathname
-      const seachParamsStr = document.location.search
-      const encodedFrom = encodeURIComponent(`${pathname}${seachParamsStr}`)
-      const redirect = `/sign_in?from=${encodedFrom}`
-      const onError = (error: AxiosError) => handleApiError({ error, redirect })
+      // 避免来回跳转到 sign_in 页面，防止用户手动输入
+      const pathname =
+        document.location.pathname === '/sign_in' ? '/items' : document.location.pathname
+      const searchParamsStr = cleanSearch(document.location.search, ['from'])
+      const encodedFrom = encodeURIComponent(`${pathname}${searchParamsStr}`)
+      const signInRedirectPathWithFromSearchField = `/sign_in?from=${encodedFrom}`
+
+      const onError = (error: AxiosError) =>
+        handleApiError({ error, redirect: signInRedirectPathWithFromSearchField })
       // 预请求 '/items' 数据；根据响应结果，抛出错误，使用 errorElement 接受错误进一步处理
       return preload('/items', async (path) => {
         const response = await axiosInstance

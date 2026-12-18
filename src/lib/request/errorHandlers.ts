@@ -18,7 +18,7 @@ const { throttledEmit } = useGlobalHintsBus()
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 23:04:12
+ * @LastEditTime: 2026-12-18 13:13:07
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 export const handleApiError = ({
@@ -31,7 +31,7 @@ export const handleApiError = ({
   const { status } = error.response
   // 不可为 async 函数
   const unauthorizedHandler = () => {
-    navigate ? void navigate?.(redirect) : (window.location.href = redirect)
+    navigate ? void navigate?.(redirect, { replace: true }) : (window.location.href = redirect)
     throw new ErrorUnauthorized('未登录')
   }
 
@@ -53,13 +53,13 @@ export const handleApiError = ({
  * @Author: xmasuhai
  * @Date: 2026-12-16 21:04:52
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 23:04:12
+ * @LastEditTime: 2026-12-18 13:13:07
  * @FilePath: src/lib/request/errorHandlers.ts
  */
 
 export const useApiErrorHandler = ({
   navigate,
-  redirect = '/sign_in',
+  redirect = '',
   ifHandleError = true,
 }: Partial<HandleApiErrorParams>) => {
   return (error: AxiosError) => handleApiError({ error, navigate, redirect, ifHandleError })
