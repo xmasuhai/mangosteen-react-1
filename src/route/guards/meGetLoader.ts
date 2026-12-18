@@ -1,7 +1,7 @@
 import { preload } from 'swr'
 import { axiosInstance } from '@/lib/request/axiosInstances.ts'
 import type { Resource, User } from '@/global'
-import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
 import { genSignInRedirectPathWithFromSearchField } from '@/lib/helpers/genSignInRedirectPathWithFromSearchField.ts'
 import { handleApiError } from '@/lib/request/errorHandlers.ts'
 
@@ -11,13 +11,13 @@ import { handleApiError } from '@/lib/request/errorHandlers.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 16:59:20
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:01:09
+ * @LastEditTime: 2026-12-18 17:05:48
  * @FilePath: src/route/guards/meGetLoader.ts
  */
 export const meGetLoader = () =>
   preload('/me', (path) =>
     axiosInstance.get<Resource<User>>(path, {
-      params: { _from_loader: true, ...itemsGetApiSearchParams },
+      params: { _from_loader: true, ...commonGetMockApiSearchParams },
     })
   ).then(
     (r) => r.data,

@@ -8,7 +8,7 @@ import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
 import React from 'react'
 import { BarButton } from '@/components/ui/BarButton.tsx'
-import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
 
 interface Props {
   title?: string
@@ -20,7 +20,7 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-17 21:03:26
+ * @LastEditTime: 2026-12-18 17:05:48
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {
@@ -44,7 +44,7 @@ export const Home: React.FC<Props> = ({ title }) => {
     (
       await get<Resources<Item>>(path, {
         // 为 '/home' 和 '/items' 两个页面的请求设置不同的 key 查询参数 scene：防止请求缓存与跳转后页面相同请求互相干扰
-        params: { ...itemsGetApiSearchParams },
+        params: { ...commonGetMockApiSearchParams },
       })
     )?.data
   const {

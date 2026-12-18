@@ -4,7 +4,7 @@ import { handleApiError } from '@/lib/request/errorHandlers.ts'
 import { preload } from 'swr'
 import { axiosInstance } from '@/lib/request/axiosInstances.ts'
 import type { Item, Resources } from '@/global'
-import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
 import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 
 /**
@@ -13,7 +13,7 @@ import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 16:57:03
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:01:48
+ * @LastEditTime: 2026-12-18 17:05:48
  * @FilePath: src/route/guards/itemsGetLoader.ts
  */
 export const itemsGetLoader = async () => {
@@ -27,7 +27,7 @@ export const itemsGetLoader = async () => {
   return preload('/items', async (path) => {
     const response = await axiosInstance
       .get<Resources<Item>>(path, {
-        params: { _from_loader: true, ...itemsGetApiSearchParams },
+        params: { _from_loader: true, ...commonGetMockApiSearchParams },
       })
       .catch(onError)
     // 如果有数据，就渲染 element，如果没有数据，抛出错误 ErrorEmptyData
