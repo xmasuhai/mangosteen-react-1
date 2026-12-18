@@ -16,7 +16,7 @@ import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
 import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 import { preload } from 'swr'
 import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
-import { cleanSearch } from '@/lib/helpers/cleanSearch.ts'
+import { genSignInRedirectPathWithFromSearchField } from '@/lib/helpers/genSignInRedirectPathWithFromSearchField.ts'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -29,11 +29,9 @@ export const routes: RouteObject[] = [
     errorElement: <ItemsPageError />,
     loader: async () => {
       // 避免来回跳转到 sign_in 页面，防止用户手动输入
-      const pathname =
-        document.location.pathname === '/sign_in' ? '/items' : document.location.pathname
-      const searchParamsStr = cleanSearch(document.location.search, ['from'])
-      const encodedFrom = encodeURIComponent(`${pathname}${searchParamsStr}`)
-      const signInRedirectPathWithFromSearchField = `/sign_in?from=${encodedFrom}`
+      const signInRedirectPathWithFromSearchField = genSignInRedirectPathWithFromSearchField(
+        document.location
+      )
 
       const onError = (error: AxiosError) =>
         handleApiError({ error, redirect: signInRedirectPathWithFromSearchField })
