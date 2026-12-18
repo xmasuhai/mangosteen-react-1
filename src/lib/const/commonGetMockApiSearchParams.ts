@@ -3,7 +3,7 @@
  * @Author: xmasuhai
  * @Date: 2026-12-17 20:59:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:07:31
+ * @LastEditTime: 2026-12-18 17:30:19
  * @FilePath: src/lib/const/commonGetMockApiSearchParams.ts
  */
 export const commonGetMockApiSearchParams: Record<string, unknown> =
@@ -11,6 +11,6 @@ export const commonGetMockApiSearchParams: Record<string, unknown> =
     ? {
         // no_data: true,
         // scene: 'verify',
-        unauthorized: true,
+        // unauthorized: true,
       }
     : {}
