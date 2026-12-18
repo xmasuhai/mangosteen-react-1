@@ -9,14 +9,15 @@ import { TagEditPage } from '@/pages/TagEditPage'
 import { welcomeRouter } from '@/route/welcomeRouter'
 import { type RouteObject } from 'react-router-dom'
 import { axiosInstance } from '@/lib/request/axiosInstances.ts'
-import type { Item, Resources } from '@/global'
+import type { Item, Resource, Resources, User } from '@/global'
 import type { AxiosError } from 'axios'
 import { handleApiError } from '@/lib/request/errorHandlers.ts'
 import { ItemsPageError } from '@/pages/errors/ItemsPageError.tsx'
-import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
+import { ErrorEmptyData, ErrorUnauthorized } from '@/lib/request/RequestErrors.ts'
 import { preload } from 'swr'
 import { itemsGetApiSearchParams } from '@/lib/const/itemsGetApiSearchParams.ts'
 import { genSignInRedirectPathWithFromSearchField } from '@/lib/helpers/genSignInRedirectPathWithFromSearchField.ts'
+import { PageError } from '@/pages/errors/PageError.tsx'
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Root /> },
@@ -52,7 +53,26 @@ export const routes: RouteObject[] = [
       })
     },
   },
-  { path: '/items/create', element: <ItemCreatePage /> },
+  {
+    path: '/items/create',
+    element: <ItemCreatePage />,
+    errorElement: <PageError />,
+    // 检查当前用户
+    loader: () =>
+      preload('/me', (path) =>
+        axiosInstance.get<Resource<User>>(path, { params: { unauthorized: true } })
+      ).then(
+        (r) => r.data,
+        (error) => {
+          const signInRedirectPathWithFromSearchField = genSignInRedirectPathWithFromSearchField(
+            document.location
+          )
+          // 在内部 // throw new ErrorUnauthorized('未登录')
+          handleApiError({ error, redirect: signInRedirectPathWithFromSearchField })
+        }
+      ),
+  },
+  { path: '/tags', element: <div>标签</div> },
   { path: '/tags/create', element: <TagCreatePage /> },
   { path: '/tags/edit/:id', element: <TagEditPage /> },
   { path: '/statistics', element: <StatisticsPage /> },
