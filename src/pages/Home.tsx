@@ -8,7 +8,7 @@ import { InLoading } from '@/components/InLoading'
 import { AddItemFloatButton } from '@/components/AddItemFloatButton'
 import React from 'react'
 import { BarButton } from '@/components/ui/BarButton.tsx'
-import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 
 interface Props {
   title?: string
@@ -20,7 +20,7 @@ interface Props {
  * @Author: xmasuhai
  * @Date: 2026-11-11 16:38:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:05:48
+ * @LastEditTime: 2026-12-19 20:37:32
  * @FilePath: src/pages/Home.tsx
  */
 export const Home: React.FC<Props> = ({ title }) => {

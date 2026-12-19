@@ -5,7 +5,7 @@ import styled from 'styled-components'
 import useSWRInfinite from 'swr/infinite'
 import React from 'react'
 import { LoadMoreButton } from '@/modules/items/LoadMoreButton.tsx'
-import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 
 interface Props {
   startDate: string
@@ -37,7 +37,7 @@ const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:05:48
+ * @LastEditTime: 2026-12-19 20:37:32
  * @FilePath: src/modules/items/ItemsList.tsx
  */
 export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {

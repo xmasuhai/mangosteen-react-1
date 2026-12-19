@@ -4,7 +4,7 @@ import { handleApiError } from '@/lib/request/errorHandlers.ts'
 import { preload } from 'swr'
 import { axiosInstance } from '@/lib/request/axiosInstances.ts'
 import type { Item, Resources } from '@/global'
-import { commonGetMockApiSearchParams } from '@/lib/const/commonGetMockApiSearchParams.ts'
+import { commonGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
 
 /**
@@ -13,7 +13,7 @@ import { ErrorEmptyData } from '@/lib/request/RequestErrors.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 16:57:03
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 17:05:48
+ * @LastEditTime: 2026-12-19 20:37:32
  * @FilePath: src/route/guards/itemsGetLoader.ts
  */
 export const itemsGetLoader = async () => {
