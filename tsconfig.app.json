@@ -1,5 +1,5 @@
 {
-  "include": ["src/**/*", "src/**/*.tsx", "src/vite-env.d.ts"],
+  "include": ["src/**/*", "src/**/*.tsx", "src/**/*.d.ts"],
   "exclude": ["src/**/__tests__/*"],
   "compilerOptions": {
     "composite": true,
