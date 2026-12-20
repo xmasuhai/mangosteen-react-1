@@ -2,7 +2,7 @@ import { SvgIcon } from '@/components/SvgIcon'
 import type { TabKind } from '@/global'
 import { IconTagItem } from '@/modules/tags/IconTagItem'
 import { cn } from 'cn'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 interface Props {
@@ -19,7 +19,7 @@ export const IconTags: React.FC<Props> = ({ className, kind }) => {
 
   const navigate = useNavigate()
   const toCreateTagPage = () => {
-    navigate(`/tags/create?kind=${kind}`)
+    void navigate(`/tags/create?kind=${kind}`)
   }
   return (
     <div className={cn(className)}>

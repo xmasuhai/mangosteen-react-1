@@ -41,7 +41,7 @@ export const IconTagItem: React.FC<Props> = ({
       </div>
       <div
         className={cn(
-          'text-12px ',
+          'text-12px mt-.25em max-w-6em truncate',
           selectedKey === tagKey
             ? 'color-[var(--main)] font-bold'
             : 'color-[var(--item-tag-text-color)]'

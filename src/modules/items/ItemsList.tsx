@@ -37,7 +37,7 @@ const getKey = (pageIndex: number = 0, prev: ResourcesData) => {
  * @Author: xmasuhai
  * @Date: 2026-11-16 17:32:19
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 20:37:32
+ * @LastEditTime: 2026-12-20 14:49:24
  * @FilePath: src/modules/items/ItemsList.tsx
  */
 export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
@@ -107,7 +107,7 @@ export const ItemsList: React.FC<Props> = ({ startDate, endDate }) => {
                 'b-b-[1px] b-t-[1px] b-t-[transparent] b-b-[var(--button-border-color)]'
               )}>
               <div className="sign mx-.5em my-0 flex size-[48px] shrink-0 grow-0 items-center justify-center rounded-[50%]">
-                <span text-24px>😀</span>
+                <span text-24px>{'😀'}</span>
               </div>
 
               <div className="mx-.25em shrink-1 grow-1">
