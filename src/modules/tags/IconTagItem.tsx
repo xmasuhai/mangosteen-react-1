@@ -29,8 +29,8 @@ export const IconTagItem: React.FC<Props> = ({
   return (
     <li
       onClick={onClickTagItem}
-      className={cn(className, 'w-3em flex flex-col items-center justify-center gap-y-.5em')}>
-      <span
+      className={cn(className, 'w-20vw flex flex-col items-center justify-center gap-y-.5em')}>
+      <div
         className={cn(
           'flex items-center justify-center',
           'where:(size-[48px] text-[24px] rounded-[50%])',
@@ -38,8 +38,8 @@ export const IconTagItem: React.FC<Props> = ({
           selectedKey === tagKey ? 'b-[var(--main)] b-1.5' : 'b-[var(--main)]/20'
         )}>
         {tagSign ?? children}
-      </span>
-      <span
+      </div>
+      <div
         className={cn(
           'text-12px ',
           selectedKey === tagKey
@@ -47,7 +47,7 @@ export const IconTagItem: React.FC<Props> = ({
             : 'color-[var(--item-tag-text-color)]'
         )}>
         {tagName}
-      </span>
+      </div>
     </li>
   )
 }

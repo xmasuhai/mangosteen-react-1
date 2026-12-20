@@ -25,7 +25,7 @@ export const IconTags: React.FC<Props> = ({ className, kind }) => {
     <div className={cn(className)}>
       <ol
         className={cn(
-          'grid place-items-center justify-center grid-cols-[repeat(auto-fit,3em)]',
+          'grid place-items-center justify-center grid-cols-[repeat(auto-fill,3em)]',
           'py-1em px-.5em gap-x-[2em] gap-y-[1em]'
         )}>
         <IconTagItem tagKey="add" tagName="添加" onClick={toCreateTagPage}>
