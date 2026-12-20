@@ -55,12 +55,13 @@ export type Tag = {
   kind: TabKind
   name: string
   sign: string
-  sign_id: string
+  sign_id: string | number
   created_at: ISOString
   updated_at: ISOString
   deleted_at?: ISOString
 }
-export type PickedTag = Pick<Tag, 'name' | 'sign'>
+type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
+export type PickedTag = Pick<Tag, TagBasic>
 
 export interface ResponseData<T> {
   code: number
