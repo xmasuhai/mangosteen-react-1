@@ -11,8 +11,8 @@
 
 请确保你的本地 Node.js 版本符合项目要求：
 
-- **要求版本**：`>=26.14.0`
-- **开发版本**：`26.14.0`（与 `.nvmrc` 和 `.node-version` 一致）
+- **要求版本**：`>=26.15.1`
+- **开发版本**：`26.15.1`（与 `.nvmrc` 和 `.node-version` 一致）
 - **检查命令**：`node -v`
 
 ### 2. 开启官方 Corepack
@@ -75,7 +75,7 @@ corepack use pnpm@12.30.1
 | [@unocss/vite](https://unocss.dev/)                                                                | 66.14.0 | UnoCSS Vite 插件             |
 | [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.14.0 | Wind4 预设                   |
 | [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.14.0 | Attributify 预设             |
-| [@babel/core](https://babeljs.io/)                                                                 | 8.1.8   | Babel 核心                   |
+| [@babel/core](https://babeljs.io/)                                                                 | 8.1.9   | Babel 核心                   |
 | [@rolldown/plugin-babel](https://github.com/rolldown/rolldown)                                     | 0.3.2   | Rolldown Babel 插件          |
 | [babel-plugin-react-compiler](https://react.dev/)                                                  | 1.0.0   | React Compiler Babel 插件    |
 | [typescript](https://www.typescriptlang.org/)                                                      | 7.1.2   | 类型检查                     |
@@ -90,7 +90,7 @@ corepack use pnpm@12.30.1
 | [eslint-plugin-react-refresh](https://github.com/tylingsoft/eslint-plugin-react-refresh)           | 0.5.8   | React Refresh ESLint 规则    |
 | [oxlint](https://oxc.rs/docs/guide/usage/linter.html)                                              | 1.98.0  | 代码检查                     |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)                                            | 0.83.0  | 代码格式化                   |
-| [sass-embedded](https://sass-lang.com/)                                                            | 2.1.0   | Sass 编译器                  |
+| [sass-embedded](https://sass-lang.com/)                                                            | 2.2.0   | Sass 编译器                  |
 | [stylelint](https://stylelint.io/)                                                                 | 18.2.0  | 样式代码检查                 |
 | [stylelint-config-standard-scss](https://github.com/stylelint-scss/stylelint-config-standard-scss) | 18.0.0  | SCSS 样式检查配置            |
 | [svgo](https://github.com/svgoco/svgo)                                                             | 4.1.0   | SVG 优化工具                 |
@@ -101,8 +101,8 @@ corepack use pnpm@12.30.1
 
 ### 包管理器与运行时要求
 
-- **包管理器**：最低要求为 `pnpm >=12.29.0`，`packageManager` 锁定为 `pnpm@12.30.1`。
-- **Node.js**：最低要求为 `>=26.12.1`，开发版本为 `26.14.0`（由 `.nvmrc` 和 `.node-version` 指定）。
+- **包管理器**：最低要求为 `pnpm >=12.30.1`，`packageManager` 锁定为 `pnpm@12.30.1`。
+- **Node.js**：最低要求为 `>=26.15.1`，开发版本为 `26.15.1`（由 `.nvmrc` 和 `.node-version` 指定）。
 
 ## 📦 依赖安装与启动
 
@@ -172,8 +172,8 @@ A: 请确保你已经成功执行了 `corepack enable`。如果依然报错，�
 **Q: 运行 `npm install` 报错 `请使用 pnpm 进行安装！`？**
 A: 本项目已锁定包管理器，请严格使用 `pnpm install` 提交和管理依赖。
 
-**Q: `node -v` 显示版本低于 `26.14.0` 怎么办？**
-A: 请先切换到项目指定的开发版本 `26.14.0`，再安装依赖或构建项目。
+**Q: `node -v` 显示版本低于 `26.15.1` 怎么办？**
+A: 请先切换到项目指定的开发版本 `26.15.1`，再安装依赖或构建项目。
 
 ---
 
