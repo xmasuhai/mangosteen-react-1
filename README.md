@@ -48,7 +48,7 @@ corepack use pnpm@12.30.1
 | [react-dom](https://react.dev/)                                                       | 19.3.1   | React DOM 渲染               |
 | [react-compiler-runtime](https://react.dev/)                                          | 1.0.0    | React Compiler 运行时        |
 | [react-router-dom](https://reactrouter.com/)                                          | 7.18.8   | 路由管理                     |
-| [zustand](https://zustand-demo.pmnd.rs/)                                              | 5.1.0    | 轻量级全局状态管理           |
+| [zustand](https://zustand-demo.pmnd.rs/)                                              | 5.1.1    | 轻量级全局状态管理           |
 | [swr](https://swr.vercel.app/)                                                        | 2.5.1    | 数据请求与缓存               |
 | [axios](https://axios-http.com/)                                                      | 1.22.0   | HTTP 客户端                  |
 | [styled-components](https://styled-components.com/)                                   | 6.7.0    | CSS-in-JS 样式方案           |
@@ -66,7 +66,7 @@ corepack use pnpm@12.30.1
 
 | 依赖                                                                                               | 版本    | 用途                         |
 | -------------------------------------------------------------------------------------------------- | ------- | ---------------------------- |
-| [vite](https://vitejs.dev/)                                                                        | 8.4.4   | 构建工具与开发服务器         |
+| [vite](https://vitejs.dev/)                                                                        | 8.4.5   | 构建工具与开发服务器         |
 | [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)                                | 6.3.1   | Vite React 插件              |
 | [@10coding/vite-plugin-jsx-scoped](https://github.com/10coding/vite-plugin-jsx-scoped)             | 0.6.0   | Vite JSX 作用域插件          |
 | [vite-plugin-console-banner](https://github.com/xmasuhai/vite-plugin-console-banner)               | 0.1.5   | 构建控制台横幅插件           |
@@ -75,27 +75,32 @@ corepack use pnpm@12.30.1
 | [@unocss/vite](https://unocss.dev/)                                                                | 66.14.0 | UnoCSS Vite 插件             |
 | [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.14.0 | Wind4 预设                   |
 | [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.14.0 | Attributify 预设             |
+| [@unocss/eslint-plugin](https://unocss.dev/)                                                       | 66.14.0 | UnoCSS ESLint 插件           |
 | [@babel/core](https://babeljs.io/)                                                                 | 8.1.9   | Babel 核心                   |
 | [@rolldown/plugin-babel](https://github.com/rolldown/rolldown)                                     | 0.3.2   | Rolldown Babel 插件          |
 | [babel-plugin-react-compiler](https://react.dev/)                                                  | 1.0.0   | React Compiler Babel 插件    |
 | [typescript](https://www.typescriptlang.org/)                                                      | 7.1.2   | 类型检查                     |
+| [@tsconfig/node26](https://www.npmjs.com/package/@tsconfig/node26)                                 | 26.0.2  | Node 项目配置                |
+| [@types/node](https://www.npmjs.com/package/@types/node)                                           | 26.6.12 | Node 类型定义                |
 | [@types/react](https://www.typescriptlang.org/)                                                    | 19.3.4  | React TypeScript 类型定义    |
 | [@types/react-dom](https://www.typescriptlang.org/)                                                | 19.3.0  | ReactDOM TypeScript 类型定义 |
 | [eslint](https://eslint.org/)                                                                      | 10.17.0 | 代码检查                     |
 | [@antfu/eslint-config](https://github.com/antfu/eslint-config)                                     | 10.0.0  | Antfu ESLint 配置            |
 | [@eslint-react/eslint-plugin](https://github.com/eslint-react/eslint-plugin)                       | 5.30.9  | React ESLint 规则插件        |
-| [@typescript-eslint/eslint-plugin](https://www.typescriptlang.org/)                                | 8.76.0  | TypeScript ESLint 规则插件   |
-| [@typescript-eslint/parser](https://www.typescriptlang.org/)                                       | 8.76.0  | TypeScript ESLint 解析器     |
+| [@typescript-eslint/eslint-plugin](https://www.typescriptlang.org/)                                | 8.77.0  | TypeScript ESLint 规则插件   |
+| [@typescript-eslint/parser](https://www.typescriptlang.org/)                                       | 8.77.0  | TypeScript ESLint 解析器     |
 | [eslint-plugin-react-hooks](https://github.com/jsx-eslint/eslint-plugin-react-hooks)               | 7.1.1   | React Hooks ESLint 规则      |
 | [eslint-plugin-react-refresh](https://github.com/tylingsoft/eslint-plugin-react-refresh)           | 0.5.8   | React Refresh ESLint 规则    |
-| [oxlint](https://oxc.rs/docs/guide/usage/linter.html)                                              | 1.98.0  | 代码检查                     |
-| [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)                                            | 0.83.0  | 代码格式化                   |
-| [sass-embedded](https://sass-lang.com/)                                                            | 2.2.0   | Sass 编译器                  |
+| [oxlint](https://oxc.rs/docs/guide/usage/linter.html)                                              | 1.99.0  | 代码检查                     |
+| [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter)                                          | 7.1.2000| oxlint TypeScript 检查       |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)                                            | 0.84.0  | 代码格式化                   |
+| [sass-embedded](https://sass-lang.com/)                                                            | 2.3.0   | Sass 编译器                  |
 | [stylelint](https://stylelint.io/)                                                                 | 18.2.0  | 样式代码检查                 |
 | [stylelint-config-standard-scss](https://github.com/stylelint-scss/stylelint-config-standard-scss) | 18.0.0  | SCSS 样式检查配置            |
 | [svgo](https://github.com/svgoco/svgo)                                                             | 4.1.0   | SVG 优化工具                 |
 | [svgstore](https://github.com/w0rm/svgstore)                                                       | 3.0.1   | SVG 雪碧图合并工具           |
 | [@faker-js/faker](https://fakerjs.dev/)                                                            | 10.6.0  | 模拟数据生成工具             |
+| [jsdom](https://github.com/jsdom/jsdom)                                                            | 31.3.0  | 测试 DOM 环境                |
 | [vitest](https://vitest.dev/)                                                                      | 5.1.2   | 测试框架                     |
 | [zustand-devtools-bridge](https://github.com/pmndrs/zustand)                                       | 0.2.1   | Zustand 开发工具桥接         |
 
@@ -174,6 +179,7 @@ A: 本项目已锁定包管理器，请严格使用 `pnpm install` 提交和管�
 
 **Q: `node -v` 显示版本低于 `26.15.1` 怎么办？**
 A: 请先切换到项目指定的开发版本 `26.15.1`，再安装依赖或构建项目。
+
 
 ---
 
