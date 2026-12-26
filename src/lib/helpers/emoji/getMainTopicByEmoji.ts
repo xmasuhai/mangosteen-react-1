@@ -1,8 +1,8 @@
-import { emojiTopicList, type EmojiMainTopic } from '@/lib/const/emojiTopicList'
-import { safeEmojiList } from '@/lib/const/safeEmojiList'
+import { emojiTopicList, type EmojiMainTopic } from '@/lib/const/emojiTopicList.ts'
+import { safeEmojiList } from '@/lib/const/safeEmojiList.ts'
 
 // 忽略变体选择符 U+FE0F, 使 "☺" 与 "☺️" 视为同一个 emoji
-const normalizeEmoji = (emoji: string): string => emoji.trim().replaceAll('\u{FE0F}', '')
+export const normalizeEmoji = (emoji: string): string => emoji.trim().replaceAll('\u{FE0F}', '')
 
 export const getMainTopicByEmoji = (emoji: string): EmojiMainTopic | '' => {
   const target = normalizeEmoji(emoji)

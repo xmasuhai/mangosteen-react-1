@@ -1,5 +1,5 @@
-import { emojiTopicList, type EmojiMainTopic } from '@/lib/const/emojiTopicList'
-import { safeEmojiList, type EmojiTopic } from '@/lib/const/safeEmojiList'
+import { emojiTopicList, type EmojiMainTopic } from '@/lib/const/emojiTopicList.ts'
+import { safeEmojiList, type EmojiTopic } from '@/lib/const/safeEmojiList.ts'
 
 type EmojiItem = {
   id: number

@@ -1,9 +1,9 @@
 import { cn } from 'cn'
-import { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { type EmojiSubTopic, emojiTopicList } from '@/lib/const/emojiTopicList.ts'
 import { safeEmojiList, type EmojiItem } from '@/lib/const/safeEmojiList.ts'
 import { useEmojiStore } from '@/stores/useEmojiStore'
-import { getEmojiById } from '@/lib/helpers/getEmojiById'
+import { getEmojiById } from '@/lib/helpers/emoji/getEmojiById.ts'
 
 interface Props {
   className?: string
@@ -15,9 +15,9 @@ interface Props {
  * @Description: 颜文字编码列表
  * @Author: xmasuhai xmasuhai@163.com
  * @Date: 2026-11-11 18:08:49
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-11 18:08:49
- * @FilePath: src/modules/tags/emoji
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-26 14:25:12
+ * @FilePath: src/components/form/item/emoji/EmojiUnicodeList.tsx
  */
 export const EmojiUnicodeList: React.FC<Props> = ({ className, ...restProps }) => {
   const { mainTopic, emoji, setEmoji } = useEmojiStore()

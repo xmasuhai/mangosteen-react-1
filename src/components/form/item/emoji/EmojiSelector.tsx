@@ -2,6 +2,7 @@ import { cn } from 'cn'
 import { EmojiMainTopicNav } from '@/components/form/item/emoji/EmojiMainTopicNav'
 import { EmojiUnicodeList } from '@/components/form/item/emoji/EmojiUnicodeList'
 import { useEmojiStore } from '@/stores/useEmojiStore'
+import React from 'react'
 
 interface Props {
   className?: string
@@ -15,7 +16,7 @@ interface Props {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-11-11 18:02:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-16 21:42:11
+ * @LastEditTime: 2026-12-26 13:57:53
  * @FilePath: src/components/form/item/emoji/EmojiSelector.tsx
  */
 export const EmojiSelector: React.FC<Props> = ({ className, hasError, ...restProps }) => {

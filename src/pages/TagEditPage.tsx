@@ -1,7 +1,7 @@
 import { GradientBanner } from '@/components/GradientBanner'
 import { SvgIcon } from '@/components/SvgIcon'
 import { TopNav } from '@/components/TopNav'
-import { getEmojiById } from '@/lib/helpers/getEmojiById'
+import { getEmojiById } from '@/lib/helpers/emoji/getEmojiById.ts'
 import { TagForm } from '@/modules/tags/TagForm'
 import { useEmojiStore } from '@/stores/useEmojiStore'
 import { useTagEditStore } from '@/stores/useTagEditStore'

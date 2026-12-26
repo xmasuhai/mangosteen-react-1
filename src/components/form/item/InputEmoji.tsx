@@ -1,5 +1,5 @@
 import { EmojiSelector } from '@/components/form/item/emoji/EmojiSelector'
-import { getEmojiById } from '@/lib/helpers/getEmojiById'
+import { getEmojiById } from '@/lib/helpers/emoji/getEmojiById.ts'
 import { useEmojiStore } from '@/stores/useEmojiStore'
 import { cn } from 'cn'
 import { useEffect } from 'react'
