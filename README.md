@@ -22,18 +22,18 @@
 ```bash
 npm install -g corepack@latest &&
 corepack enable &&
-corepack prepare pnpm@12.30.1 --activate
+corepack prepare pnpm@12.31.0 --activate
 # 在项目路径下执行
-corepack use pnpm@12.30.1
+corepack use pnpm@12.31.0
 ```
 
 ### 3. 包管理器 `pnpm` 后续升级
 
-- 以升级到 `pnpm@12.30.1` 为例
+- 以升级到 `pnpm@12.31.0` 为例
 - 在项目内运行以下命令
 
 ```bash
-corepack use pnpm@12.30.1
+corepack use pnpm@12.31.0
 ```
 
 ## 📦 技术栈
@@ -50,7 +50,7 @@ corepack use pnpm@12.30.1
 | [react-router-dom](https://reactrouter.com/)                                          | 7.18.8   | 路由管理                     |
 | [zustand](https://zustand-demo.pmnd.rs/)                                              | 5.1.1    | 轻量级全局状态管理           |
 | [swr](https://swr.vercel.app/)                                                        | 2.5.1    | 数据请求与缓存               |
-| [axios](https://axios-http.com/)                                                      | 1.22.0   | HTTP 客户端                  |
+| [axios](https://axios-http.com/)                                                      | 1.23.0   | HTTP 客户端                  |
 | [styled-components](https://styled-components.com/)                                   | 6.7.0    | CSS-in-JS 样式方案           |
 | [@react-spring/web](https://www.react-spring.dev/)                                    | 10.1.2   | 物理动画                     |
 | [@reactuses/core](https://github.com/childrentime/reactuse)                           | 6.7.0    | React Hooks 工具库           |
@@ -58,7 +58,7 @@ corepack use pnpm@12.30.1
 | [echarts](https://echarts.apache.org/)                                                | 6.1.0    | 图表库                       |
 | [cn](https://github.com/lukeed/cn)                                                    | 0.5.2    | 类名合并工具                 |
 | [nanoevents](https://github.com/ai/nanoevents)                                        | 10.0.0   | 轻量级事件总线               |
-| [sweetalert2](https://sweetalert2.github.io/)                                         | 11.26.28 | 弹窗组件                     |
+| [sweetalert2](https://sweetalert2.github.io/)                                         | 11.26.34 | 弹窗组件                     |
 | [sweetalert2-react-content](https://github.com/sweetalert2/sweetalert2-react-content) | 5.1.2    | SweetAlert2 React 集成       |
 | [vh-check](https://github.com/xmasuhai/vh-check)                                      | 2.0.5    | 视口单位 (vh) 检查与适配工具 |
 
@@ -66,16 +66,16 @@ corepack use pnpm@12.30.1
 
 | 依赖                                                                                               | 版本    | 用途                         |
 | -------------------------------------------------------------------------------------------------- | ------- | ---------------------------- |
-| [vite](https://vitejs.dev/)                                                                        | 8.4.5   | 构建工具与开发服务器         |
-| [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)                                | 6.3.1   | Vite React 插件              |
+| [vite](https://vitejs.dev/)                                                                        | 8.4.6   | 构建工具与开发服务器         |
+| [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)                                | 6.4.0   | Vite React 插件              |
 | [@10coding/vite-plugin-jsx-scoped](https://github.com/10coding/vite-plugin-jsx-scoped)             | 0.6.0   | Vite JSX 作用域插件          |
-| [vite-plugin-console-banner](https://github.com/xmasuhai/vite-plugin-console-banner)               | 0.1.5   | 构建控制台横幅插件           |
+| [vite-plugin-console-banner](https://github.com/xmasuhai/vite-plugin-console-banner)               | 0.1.6   | 构建控制台横幅插件           |
 | [vite-plugin-mock-dev-server](https://github.com/xmasuhai/vite-plugin-mock-dev-server)             | 2.7.2   | Mock 开发服务器插件          |
-| [unocss](https://unocss.dev/)                                                                      | 66.14.0 | 原子化 CSS 引擎              |
-| [@unocss/vite](https://unocss.dev/)                                                                | 66.14.0 | UnoCSS Vite 插件             |
-| [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.14.0 | Wind4 预设                   |
-| [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.14.0 | Attributify 预设             |
-| [@unocss/eslint-plugin](https://unocss.dev/)                                                       | 66.14.0 | UnoCSS ESLint 插件           |
+| [unocss](https://unocss.dev/)                                                                      | 66.15.0 | 原子化 CSS 引擎              |
+| [@unocss/vite](https://unocss.dev/)                                                                | 66.15.0 | UnoCSS Vite 插件             |
+| [@unocss/preset-wind4](https://unocss.dev/)                                                        | 66.15.0 | Wind4 预设                   |
+| [@unocss/preset-attributify](https://unocss.dev/)                                                  | 66.15.0 | Attributify 预设             |
+| [@unocss/eslint-plugin](https://unocss.dev/)                                                       | 66.15.0 | UnoCSS ESLint 插件           |
 | [@babel/core](https://babeljs.io/)                                                                 | 8.1.9   | Babel 核心                   |
 | [@rolldown/plugin-babel](https://github.com/rolldown/rolldown)                                     | 0.3.2   | Rolldown Babel 插件          |
 | [babel-plugin-react-compiler](https://react.dev/)                                                  | 1.0.0   | React Compiler Babel 插件    |
@@ -86,7 +86,7 @@ corepack use pnpm@12.30.1
 | [@types/react-dom](https://www.typescriptlang.org/)                                                | 19.3.0  | ReactDOM TypeScript 类型定义 |
 | [eslint](https://eslint.org/)                                                                      | 10.17.0 | 代码检查                     |
 | [@antfu/eslint-config](https://github.com/antfu/eslint-config)                                     | 10.0.0  | Antfu ESLint 配置            |
-| [@eslint-react/eslint-plugin](https://github.com/eslint-react/eslint-plugin)                       | 5.30.9  | React ESLint 规则插件        |
+| [@eslint-react/eslint-plugin](https://github.com/eslint-react/eslint-plugin)                       | 5.30.10 | React ESLint 规则插件        |
 | [@typescript-eslint/eslint-plugin](https://www.typescriptlang.org/)                                | 8.77.0  | TypeScript ESLint 规则插件   |
 | [@typescript-eslint/parser](https://www.typescriptlang.org/)                                       | 8.77.0  | TypeScript ESLint 解析器     |
 | [eslint-plugin-react-hooks](https://github.com/jsx-eslint/eslint-plugin-react-hooks)               | 7.1.1   | React Hooks ESLint 规则      |
@@ -95,7 +95,7 @@ corepack use pnpm@12.30.1
 | [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter)                                          | 7.1.2000| oxlint TypeScript 检查       |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)                                            | 0.84.0  | 代码格式化                   |
 | [sass-embedded](https://sass-lang.com/)                                                            | 2.3.0   | Sass 编译器                  |
-| [stylelint](https://stylelint.io/)                                                                 | 18.2.0  | 样式代码检查                 |
+| [stylelint](https://stylelint.io/)                                                                 | 18.3.0  | 样式代码检查                 |
 | [stylelint-config-standard-scss](https://github.com/stylelint-scss/stylelint-config-standard-scss) | 18.0.0  | SCSS 样式检查配置            |
 | [svgo](https://github.com/svgoco/svgo)                                                             | 4.1.0   | SVG 优化工具                 |
 | [svgstore](https://github.com/w0rm/svgstore)                                                       | 3.0.1   | SVG 雪碧图合并工具           |
@@ -106,7 +106,7 @@ corepack use pnpm@12.30.1
 
 ### 包管理器与运行时要求
 
-- **包管理器**：最低要求为 `pnpm >=12.30.1`，`packageManager` 锁定为 `pnpm@12.30.1`。
+- **包管理器**：最低要求为 `pnpm >=12.31.0`，`packageManager` 锁定为 `pnpm@12.31.0`（以 `package.json` 为准）。
 - **Node.js**：最低要求为 `>=26.15.1`，开发版本为 `26.15.1`（由 `.nvmrc` 和 `.node-version` 指定）。
 
 ## 📦 依赖安装与启动
