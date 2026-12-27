@@ -162,7 +162,7 @@ minimumReleaseAgeExclude:
   - jsdom@31.3.0
   - whatwg-url@17.3.2
   - '@types/react@19.3.4'
-  - sweetalert2@11.26.28 || 11.26.29
+  - sweetalert2@11.26.28 || 11.26.29 || 11.26.34
   - '@babel/code-frame@8.1.8'
   - '@babel/helper-validator-identifier@8.1.8'
   - react-router-dom@7.18.8
