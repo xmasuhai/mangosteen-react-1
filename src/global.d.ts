@@ -71,3 +71,20 @@ export interface ResponseData<T> {
 export interface ErrorResponseReason {
   reason: string
 }
+
+export interface ILineChartsItem {
+  x: number | string
+  y: number
+}
+
+export interface IPieChartsItem {
+  name: string
+  value: number
+}
+
+export interface IRankChartItem {
+  id: number
+  tag: { sign: string; name: string; tag_id: number }
+  amount: number
+  percent: number
+}
