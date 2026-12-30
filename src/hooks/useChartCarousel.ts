@@ -1,13 +1,13 @@
-import { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import type { ECharts } from 'echarts'
 
 interface UseChartCarouselOptions {
   /** ECharts 实例的 Ref */
-  chartInstance: React.MutableRefObject<ECharts | null>
+  chartInstance: React.RefObject<ECharts | null>
   /** 图表容器 DOM 的 Ref（用于绑定移动端触摸事件） */
   chartDomRef: React.RefObject<HTMLDivElement | null>
   /** 数据总长度（数据更新或为 0 时自动重置轮播） */
-  dataLength: number
+  dataLength?: number
   /** 轮播间隔时间（毫秒），默认 2000ms */
   interval?: number
   /** 初始化延迟触发时间（毫秒），默认 800ms（等待图表动画完成） */
