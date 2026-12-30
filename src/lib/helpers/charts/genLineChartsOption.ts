@@ -1,12 +1,13 @@
 import type { ILineChartsItem } from '@/global'
 import type { EChartsOption, TooltipComponentFormatterCallbackParams } from 'echarts'
+import { padZero } from '@/lib/helpers/format/padZero.ts'
 
 /**
  * @Description: 生成折线图配置
  * @Author: xmasuhai
  * @Date: 2026-12-30 17:51:21
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 17:51:48
+ * @LastEditTime: 2026-12-30 20:50:42
  * @FilePath: src/lib/helpers/charts/genLineChartsOption.ts
  */
 export const genLineChartsOption = (
@@ -30,18 +31,18 @@ export const genLineChartsOption = (
       const { seriesName, marker, name, data } = firstParam
       const partsDate = name.split('-')
       const label = `${partsDate[0]}年${partsDate[1]}月${partsDate[2]}日`
-      const dataValue = data === null ? '无数据' : `¥ ${data as string}元`
+      const dataValue = data === null ? '无数据' : `¥ ${padZero((data as number) / 100)}元`
       return `
-                <div>
-                  <div style="font-size:14px;color:#6d6e73;font-weight:400;margin-left:2px">
-                    ${marker as string} ${seriesName}
-                  </div>
-                  <div style="font-size:14px;color:#6d6e73;">
-                    <span style="" >${label}</span>
-                    <span style="float:right;margin-left:20px;font-weight:900" >${dataValue}</span>
-                  </div>
-                </div>
-              `
+        <div>
+          <div style="font-size:14px;color:#6d6e73;font-weight:400;margin-left:2px">
+            ${marker as string} ${seriesName}
+          </div>
+          <div style="font-size:14px;color:#6d6e73;">
+            <span style="" >${label}</span>
+            <span style="float:right;margin-left:20px;font-weight:900" >${dataValue}</span>
+          </div>
+        </div>
+      `
     },
   },
   xAxis: {
@@ -56,6 +57,12 @@ export const genLineChartsOption = (
   },
   yAxis: {
     type: 'value',
+    splitLine: {
+      show: true,
+      lineStyle: {
+        type: 'dashed',
+      },
+    },
     axisLabel: {
       show: false,
     },

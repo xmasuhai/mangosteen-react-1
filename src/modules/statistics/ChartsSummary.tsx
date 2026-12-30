@@ -27,7 +27,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
     { date: '2026-12-05', amount: 2300 },
     { date: '2026-12-06', amount: 2300 },
     { date: '2026-12-30', amount: 1800 },
-  ].map((item) => ({ x: item.date, y: item.amount / 100 }))
+  ].map((item) => ({ x: item.date, y: item.amount }))
 
   const pieChartItems: IPieChartsItem[] = [
     { amount: 10480, name: 'Search Engine' },
@@ -35,7 +35,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
     { amount: 5800, name: 'Email' },
     { amount: 4840, name: 'Union Ads' },
     { amount: 3000, name: 'Video Ads' },
-  ].map((item) => ({ name: item.name, value: item.amount / 100 }))
+  ].map((item) => ({ name: item.name, value: item.amount }))
 
   const rankChartItems: IRankChartItem[] = [
     { id: 1, tag: { sign: '😄', name: '房租', tag_id: 1 }, amount: 3112, percent: 11 },
