@@ -4,6 +4,7 @@ import type { IPieChartsItem } from '@/global.d.ts'
 import type { EChartsOption } from 'echarts'
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import React, { useEffect } from 'react'
+import { padZero } from '@/lib/helpers/format/padZero.ts'
 
 interface Props {
   className?: string
@@ -22,9 +23,8 @@ export const AmountProportionChart: React.FC<Props> = ({ className, chartData })
       grid: { left: 0, right: 0, top: 0, bottom: 0 },
       tooltip: {
         trigger: 'item',
-        valueFormatter: (value: OptionDataValue | OptionDataValue[]) => {
-          return Array.isArray(value) ? '' : `¥ ${value}`
-        },
+        valueFormatter: (value: OptionDataValue | OptionDataValue[]) =>
+          `¥ ${padZero((value as number) / 100)}`,
       },
       series: [
         {
