@@ -1,0 +1,50 @@
+name: '问题反馈'
+description: '报告功能异常、错误或与预期不符的问题。'
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: '感谢反馈！提交前请先搜索现有问题，避免重复。'
+  - type: textarea
+    id: summary
+    attributes:
+      label: '问题描述'
+      description: '清晰、简洁地描述遇到的问题。'
+      placeholder: '例如：在账单列表中切换月份后，页面仍显示上一个月的数据。'
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: '复现步骤'
+      description: '请按顺序提供能够稳定复现问题的步骤。'
+      placeholder: '1. 打开…… 2. 点击…… 3. 观察到……'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: '预期行为'
+      description: '描述你期望发生什么。'
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: '实际行为'
+      description: '描述实际发生了什么；如有报错，请附上相关信息。'
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: '错误日志或截图（可选）'
+      description: '请移除日志中的密码、令牌等敏感信息。'
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: '环境信息（可选）'
+      description: '请填写浏览器及版本、操作系统和相关运行环境。'
+      placeholder: 'Chrome 131 / Node.js 22 / Windows 11'
