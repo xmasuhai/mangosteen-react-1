@@ -2,7 +2,7 @@ import { TagAmountRank } from '@/modules/statistics/TagAmountRank'
 import { AmountProportionChart } from '@/modules/statistics/AmountProportionChart'
 import { DateAmountChart } from '@/modules/statistics/DateAmountChart'
 import { cn } from 'cn'
-import type { RankChartItem, lineChartsItem, pieChartsItem } from '@/global.d.ts'
+import type { IRankChartItem, ILineChartsItem, IPieChartsItem } from '@/global.d.ts'
 import { FormItem } from '@/components/form/item/FormItem'
 import React, { useState } from 'react'
 import type { TabKind } from '@/global'
@@ -19,7 +19,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
   console.log('%c⧭', 'color: #731d1d', startDate)
   console.log('_______________________ChartsSummary')
 
-  const lineChartItems: lineChartsItem[] = [
+  const lineChartItems: ILineChartsItem[] = [
     { date: '2026-12-01', amount: 1200 },
     { date: '2026-12-02', amount: 2300 },
     { date: '2026-12-03', amount: 2300 },
@@ -29,7 +29,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
     { date: '2026-12-30', amount: 1800 },
   ].map((item) => ({ x: item.date, y: item.amount / 100 }))
 
-  const pieChartItems: pieChartsItem[] = [
+  const pieChartItems: IPieChartsItem[] = [
     { amount: 10480, name: 'Search Engine' },
     { amount: 7350, name: 'Direct' },
     { amount: 5800, name: 'Email' },
@@ -37,7 +37,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
     { amount: 3000, name: 'Video Ads' },
   ].map((item) => ({ name: item.name, value: item.amount / 100 }))
 
-  const rankChartItems: RankChartItem[] = [
+  const rankChartItems: IRankChartItem[] = [
     { id: 1, tag: { sign: '😄', name: '房租', tag_id: 1 }, amount: 3112, percent: 11 },
     { id: 2, tag: { sign: '💰', name: '工资', tag_id: 2 }, amount: 32112, percent: 56 },
     { id: 3, tag: { sign: '💵', name: '奖金', tag_id: 3 }, amount: 12323, percent: 33 },

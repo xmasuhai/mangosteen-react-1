@@ -1,13 +1,13 @@
 import { useChartTooltipCarousel } from '@/hooks/useChartCarousel'
 import { useChartLifeCycle } from '@/hooks/useChartLifeCycle'
-import type { pieChartsItem } from '@/global.d.ts'
+import type { IPieChartsItem } from '@/global.d.ts'
 import type { EChartsOption } from 'echarts'
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 
 interface Props {
   className?: string
-  chartData?: pieChartsItem[]
+  chartData?: IPieChartsItem[]
 }
 
 export const AmountProportionChart: React.FC<Props> = ({ className, chartData }) => {

@@ -72,17 +72,17 @@ export interface ErrorResponseReason {
   reason: string
 }
 
-export interface lineChartsItem {
+export interface ILineChartsItem {
   x: number | string
   y: number
 }
 
-export interface pieChartsItem {
+export interface IPieChartsItem {
   name: string
   value: number
 }
 
-export interface RankChartItem {
+export interface IRankChartItem {
   id: number
   tag: { sign: string; name: string; tag_id: number }
   amount: number

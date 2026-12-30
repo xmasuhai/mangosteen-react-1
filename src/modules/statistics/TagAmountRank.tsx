@@ -1,10 +1,11 @@
 import { Money } from '@/components/Money'
-import type { RankChartItem } from '@/global.d.ts'
+import type { IRankChartItem } from '@/global.d.ts'
 import { cn } from 'cn'
+import React from 'react'
 
 interface Props {
   className?: string
-  chartData: RankChartItem[]
+  chartData: IRankChartItem[]
 }
 
 export const TagAmountRank: React.FC<Props> = ({ className, chartData }) => {
