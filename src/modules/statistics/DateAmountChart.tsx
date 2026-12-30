@@ -3,7 +3,7 @@ import React, { useEffect } from 'react'
 import type { EChartsOption, TooltipComponentFormatterCallbackParams } from 'echarts'
 import { useChartTooltipCarousel } from '@/hooks/useChartCarousel'
 import { useChartLifeCycle } from '@/hooks/useChartLifeCycle'
-import type { lineChartsItem } from '@/modules/statistics/chartData'
+import type { lineChartsItem } from '@/global.d.ts'
 
 interface Props {
   className?: string

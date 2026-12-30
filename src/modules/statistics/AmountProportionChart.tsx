@@ -1,6 +1,6 @@
 import { useChartTooltipCarousel } from '@/hooks/useChartCarousel'
 import { useChartLifeCycle } from '@/hooks/useChartLifeCycle'
-import type { pieChartsItem } from '@/modules/statistics/chartData'
+import type { pieChartsItem } from '@/global.d.ts'
 import type { EChartsOption } from 'echarts'
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import { useEffect } from 'react'

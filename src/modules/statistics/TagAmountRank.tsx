@@ -1,5 +1,5 @@
 import { Money } from '@/components/Money'
-import type { RankChartItem } from '@/modules/statistics/chartData'
+import type { RankChartItem } from '@/global.d.ts'
 import { cn } from 'cn'
 
 interface Props {
