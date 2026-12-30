@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 import type { EChartsOption, TooltipComponentFormatterCallbackParams } from 'echarts'
 import { useChartTooltipCarousel } from '@/hooks/useChartCarousel'
 import { useChartLifeCycle } from '@/hooks/useChartLifeCycle'

@@ -1,5 +1,6 @@
 import type { SelectorOption } from '@/components/form/item/FormItemType'
 import { cn } from 'cn'
+import React from 'react'
 
 interface Props<T> {
   // 仅用作区分 FormItemType 类型
@@ -38,15 +39,10 @@ export const OptionSelector = <T extends string | number>({
   maxWidth = '12em',
 }: Props<T>) => {
   const labelForId = labelFor && `form-item-select-${labelFor}`
-  const labelChildren = (
-    <>
-      {label}
-      {hasLabelColon ? '：' : ''}
-    </>
-  )
   const labelTag = (
     <label {...(labelForId ? { htmlFor: labelForId } : {})} className="form-label-sc">
-      {labelChildren}
+      {label}
+      {hasLabelColon ? '：' : ''}
     </label>
   )
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -64,7 +60,7 @@ export const OptionSelector = <T extends string | number>({
           onFocus={onFocus}
           className={cn(
             'where:(text-1em)',
-            'grow-1 min-h-[var(--input-min-height)] p-x-.5em',
+            'p-x-.5em min-h-[var(--input-min-height)] grow-1',
             'b-1 rounded-[var(--input-radius)] shadow-[inset_0_0_3px_var(--input-shadow)]',
             errorHint ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]'
           )}
@@ -77,7 +73,7 @@ export const OptionSelector = <T extends string | number>({
         </select>
       </div>
       {(errorHint || hasErrorPlaceholder) && (
-        <span className="form-item-error-sc w-fit buzz">{errorHint ?? <>&nbsp;</>}</span>
+        <span className="form-item-error-sc buzz w-fit">{errorHint ?? <>&nbsp;</>}</span>
       )}
     </section>
   )

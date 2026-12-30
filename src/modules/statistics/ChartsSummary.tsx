@@ -4,7 +4,7 @@ import { DateAmountChart } from '@/modules/statistics/DateAmountChart'
 import { cn } from 'cn'
 import type { RankChartItem, lineChartsItem, pieChartsItem } from '@/modules/statistics/chartData'
 import { FormItem } from '@/components/form/item/FormItem'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import type { TabKind } from '@/global'
 
 interface Props {
@@ -48,7 +48,7 @@ export const ChartsSummary: React.FC<Props> = ({ className, startDate, endDate }
   return (
     <div className={className}>
       {/* 类型选择器 */}
-      <div className={cn('form-sc w-full mt-1em px-1.5em')}>
+      <div className={cn('form-sc mt-1em px-1.5em w-full')}>
         <FormItem
           formItemType="optionSelector"
           formItemTypeProps={{
