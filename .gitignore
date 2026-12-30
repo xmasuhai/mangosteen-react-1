@@ -23,8 +23,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-/.aicodequalityrisk/
 .terminals/
+
+# ai
+/.aicodequalityrisk/
+.ai
+.agent/
 .agents/
 .aider-desk/
 /.claude/
@@ -35,3 +39,9 @@ dist-ssr
 /.codebuddy/
 /.lingma/
 /.qoder/
+
+# From EnvUi
+.env
+workspace.xml
+/.claude/skills/.gitignore
+/.github/skills/.gitignore
