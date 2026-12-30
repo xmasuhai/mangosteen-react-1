@@ -1,0 +1,34 @@
+name: '功能需求 / 改进'
+description: '提出新功能、体验优化或现有功能改进建议。'
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: '感谢提出建议！请尽量描述实际使用场景和希望解决的问题。'
+  - type: textarea
+    id: motivation
+    attributes:
+      label: '需求动机'
+      description: '这个需求解决什么问题？请描述相关使用场景。'
+      placeholder: '当我……时，希望能够……，这样可以……。'
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: '建议的方案'
+      description: '描述你希望新增或改进的行为；有多个要点时可使用清单。'
+      placeholder: '希望能够……；操作后应当……。'
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: '已考虑的替代方案（可选）'
+      description: '如果尝试过其他做法或方案，请在此说明。'
+  - type: textarea
+    id: references
+    attributes:
+      label: '技术调研 / 参考（可选）'
+      description: '涉及的模块、API 设计思路或相关参考链接。'
